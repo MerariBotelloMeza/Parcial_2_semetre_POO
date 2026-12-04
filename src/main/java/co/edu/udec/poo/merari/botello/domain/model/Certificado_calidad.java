@@ -12,6 +12,8 @@ public class Certificado_calidad {
         private String responsable;
         private LocalDate fecha_firma;
 
+        private Control_calidad control_calidad;
+        private Empleado empleado;
 
         public Certificado_calidad() {
         }
@@ -86,14 +88,47 @@ public class Certificado_calidad {
 
         }
 
+        public Control_calidad getControl_calidad(){
+            return control_calidad;
+        }
+
+        public void setControl_calidad(Control_calidad control_calidad){
+            this.control_calidad = control_calidad;
+
+        }
+
+        public Empleado getEmpleado() {
+            return empleado;
+        }
+
+        public void setEmpleado(Empleado empleado) {
+            this.empleado = empleado;
+        }
+
+        public void asociarEmpleado(Empleado empleado) {
+            if (empleado == null) {
+                return;
+            }
+
+            if (this.empleado != null && this.empleado != empleado) {
+                this.empleado.getCertificados().remove(this);
+            }
+
+            this.empleado = empleado;
+
+            if (!empleado.getCertificados().contains(this)) {
+                empleado.getCertificados().add(this);
+            }
+        }
+
         @Override
         public String toString() {
-            return "Certificado_calidad{" +
-                    "id_certificado=" + id_certificado +
-                    ", codigo_certificado='" + codigo_certificado + '\'' +
-                    ", fecha_emision=" + fecha_emision +
-                    ", fecha_vencimiento=" + fecha_vencimiento +
-                    ", norma_aplicada='" + norma_aplicada + '\'' +
-                    ", responsable='" + responsable;
+            return "Certificado de calidad " +
+                    "id_certificado: " + id_certificado +
+                    ", codigo de certificado: '" + codigo_certificado + '\'' +
+                    ", fecha de emision: " + fecha_emision +
+                    ", fecha de vencimiento: " + fecha_vencimiento +
+                    ", norma de aplicada: '" + norma_aplicada + '\'' +
+                    ", responsable: '" + responsable;
         }
 }

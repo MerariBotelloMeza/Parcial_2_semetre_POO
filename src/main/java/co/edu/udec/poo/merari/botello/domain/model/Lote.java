@@ -1,6 +1,8 @@
 package co.edu.udec.poo.merari.botello.domain.model;
 
 import java.time.LocalDate;
+import java.util.List;
+import java.util.ArrayList;
 
 public class Lote {
 
@@ -9,17 +11,25 @@ public class Lote {
         private LocalDate fecha_vencimiento;
         private int cantidad;
 
+        private Productos producto;
+        private List<Muestra> muestras;
+        private List<Control_calidad> controles_calidad;
+
         public Lote() {
+            this.muestras = new ArrayList<>();
+            this.controles_calidad = new ArrayList<>();
         }
 
-        public Lote(int id_lote, String codigo_lote,
-                    LocalDate fecha_fabricacion, LocalDate fecha_vencimiento,
-                    int cantidad, String estado) {
+        public Lote(int id_lote, LocalDate fecha_fabricacion, LocalDate fecha_vencimiento,
+                    int cantidad) {
 
             this.id_lote = id_lote;
             this.fecha_fabricacion = fecha_fabricacion;
             this.fecha_vencimiento = fecha_vencimiento;
             this.cantidad = cantidad;
+            this.muestras = new ArrayList<>();
+            this.controles_calidad = new ArrayList<>();
+
         }
 
         public int getId_lote() {
@@ -55,6 +65,43 @@ public class Lote {
             this.cantidad = cantidad;
         }
 
+        public Productos getProducto() {
+            return producto;
+        }
+
+        public void setProducto(Productos producto) {
+            this.producto = producto;
+        }
+
+        public List<Muestra> getMuestras() {
+            return muestras;
+        }
+
+        public void setMuestras(List<Muestra> muestras) {
+            this.muestras = muestras;
+        }
+
+        public void agregarMuestra(Muestra muestra) {
+            if (muestra != null && !muestras.contains(muestra)) {
+                muestras.add(muestra);
+                muestra.setLote(this);
+            }
+        }
+
+        public List<Control_calidad> getControles_calidad() {
+            return controles_calidad;
+        }
+
+        public void setControles_calidad(List<Control_calidad> controles_calidad) {
+            this.controles_calidad = controles_calidad;
+        }
+
+        public void agregarControlCalidad(Control_calidad control) {
+            if (control != null && !controles_calidad.contains(control)) {
+                controles_calidad.add(control);
+                control.setLote(this);
+            }
+        }
 
         @Override
         public String toString() {

@@ -9,6 +9,9 @@ public class Movimiento_inventario {
         private int cantidad;
         private LocalDate fecha_movimiento;
 
+        private Almacen almacen;
+        private Productos producto;
+
         public Movimiento_inventario() {
         }
 
@@ -53,14 +56,29 @@ public class Movimiento_inventario {
             this.fecha_movimiento = fecha_movimiento;
         }
 
+        public Almacen getAlmacen() {
+            return almacen;
+        }
+
+        public void setAlmacen(Almacen almacen) {
+            this.almacen = almacen;
+        }
+
+        public Productos getProducto() {
+            return producto;
+        }
+
+        public void setProducto(Productos producto) {
+            this.producto = producto;
+        }
 
         @Override
         public String toString() {
-            return "Movimiento_inventario{" +
-                    "id_movimiento=" + id_movimiento +
-                    ", tipo_movimiento='" + tipo_movimiento + '\'' +
-                    ", cantidad=" + cantidad + '\''+
-                    ", fecha_movimiento=" + fecha_movimiento;
+            return "Movimiento de inventario " +
+                    "id_movimiento: " + id_movimiento +
+                    ", tipo de movimiento: '" + tipo_movimiento + '\'' +
+                    ", cantidad: " + cantidad +
+                    ", fecha de movimiento=" + fecha_movimiento;
         }
 
 }

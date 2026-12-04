@@ -12,6 +12,8 @@ public class Medida {
         private double valor_maximo;
         private LocalDateTime fecha_medicion;
 
+        private Ensayo ensayo;
+
         public Medida() {
         }
 
@@ -80,6 +82,14 @@ public class Medida {
 
         public void setFecha_medicion(LocalDateTime fecha_medicion) {
             this.fecha_medicion = fecha_medicion;
+        }
+
+        public Ensayo getEnsayo() {
+            return ensayo;
+        }
+
+        public void setEnsayo(Ensayo ensayo) {
+            this.ensayo = ensayo;
         }
 
         @Override

@@ -1,6 +1,8 @@
 package co.edu.udec.poo.merari.botello.domain.model;
 
 import java.time.LocalDate;
+import java.util.List;
+import java.util.ArrayList;
 
 public class Muestra {
 
@@ -10,16 +12,23 @@ public class Muestra {
         private LocalDate fecha_recepcion;
         private String unidad_medida;
 
+        private Lote lote;
+        private List<Ensayo> ensayos;
+
+
         public Muestra() {
+            this.ensayos = new ArrayList<>();
         }
 
-        public Muestra(int id_muestra, String codigo_muestra, String descripcion, LocalDate fecha_recepcion, String unidad_medida, String estado) {
+        public Muestra(int id_muestra, String codigo_muestra, String descripcion, LocalDate fecha_recepcion, String unidad_medida) {
 
             this.id_muestra = id_muestra;
             this.codigo_muestra = codigo_muestra;
             this.descripcion = descripcion;
             this.fecha_recepcion = fecha_recepcion;
             this.unidad_medida = unidad_medida;
+            this.ensayos = new ArrayList<>();
+
         }
 
         public int getId_muestra() {
@@ -61,6 +70,31 @@ public class Muestra {
         public void setUnidad_medida(String unidad_medida) {
             this.unidad_medida = unidad_medida;
         }
+
+        public Lote getLote() {
+            return lote;
+        }
+
+        public void setLote(Lote lote) {
+            this.lote = lote;
+        }
+
+        public List<Ensayo> getEnsayos() {
+            return ensayos;
+        }
+
+        public void setEnsayos(List<Ensayo> ensayos) {
+            this.ensayos = ensayos;
+        }
+
+        public void agregarEnsayo(Ensayo ensayo) {
+            if (ensayo != null && !ensayos.contains(ensayo)) {
+                ensayos.add(ensayo);
+                ensayo.setMuestra(this);
+            }
+        }
+
+
 
         @Override
         public String toString() {

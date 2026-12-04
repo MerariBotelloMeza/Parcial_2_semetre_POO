@@ -1,6 +1,8 @@
 package co.edu.udec.poo.merari.botello.domain.model;
 
 import java.time.LocalDate;
+import java.util.List;
+import java.util.ArrayList;
 
 public class Control_calidad {
 
@@ -10,7 +12,15 @@ public class Control_calidad {
         private String observaciones;
         private String estado;
 
+        private Lote lote;
+        private Laboratorio laboratorio;
+        private Informe informe;
+        private Certificado_calidad certificado;
+        private List<Ensayo> ensayos;
+
+
         public Control_calidad() {
+            this.ensayos = new ArrayList<>();
         }
 
         public Control_calidad(int id_control, LocalDate fecha_control, String resultado, String observaciones, String estado) {
@@ -20,6 +30,7 @@ public class Control_calidad {
             this.resultado = resultado;
             this.observaciones = observaciones;
             this.estado = estado;
+            this.ensayos = new ArrayList<>();
         }
 
         public int getId_control() {
@@ -62,7 +73,90 @@ public class Control_calidad {
             this.estado = estado;
         }
 
-        @Override
+        public Lote getLote() {
+            return lote;
+        }
+
+        public void setLote(Lote lote) {
+            this.lote = lote;
+        }
+
+        public Laboratorio getLaboratorio() {
+            return laboratorio;
+        }
+
+        public void setLaboratorio(Laboratorio laboratorio){
+            this.laboratorio = laboratorio;
+        }
+
+        public Informe getInforme() {
+            return informe;
+        }
+
+        public void setInforme(Informe informe) {
+            this.informe = informe;
+        }
+
+        public void asociarInforme(Informe informe) {
+            if (informe == null) {
+                return;
+            }
+
+            if (informe.getControl_calidad() != null &&
+                    informe.getControl_calidad() != this) {
+                return;
+            }
+
+            if (this.informe != null) {
+                this.informe.setControl_calidad(null);
+            }
+
+            this.informe = informe;
+            informe.setControl_calidad(this);
+        }
+
+        public Certificado_calidad getCertificado(){
+            return certificado;
+        }
+
+        public void setCertificado(Certificado_calidad certificado){
+            this.certificado = certificado;
+        }
+
+        public void asociarCertificado(Certificado_calidad certificado) {
+            if (certificado == null) {
+                return;
+            }
+
+            if (certificado.getControl_calidad() != null &&
+                    certificado.getControl_calidad() != this) {
+                return;
+            }
+
+            if (this.certificado != null) {
+                this.certificado.setControl_calidad(null);
+            }
+
+            this.certificado = certificado;
+            certificado.setControl_calidad(this);
+        }
+
+        public List<Ensayo> getEnsayos() {
+            return ensayos;
+        }
+
+        public void setEnsayos(List<Ensayo> ensayos) {
+            this.ensayos = ensayos;
+        }
+
+        public void agregarEnsayo(Ensayo ensayo) {
+            if (ensayo != null && !ensayos.contains(ensayo)) {
+                ensayos.add(ensayo);
+                ensayo.setControl_calidad(this);
+            }
+        }
+
+    @Override
         public String toString() {
             return "Control de calidad " +
                     "id de control: " + id_control +
@@ -71,5 +165,4 @@ public class Control_calidad {
                     ", observaciones: '" + observaciones + '\'' +
                     ", estado: '" + estado;
         }
-
 }

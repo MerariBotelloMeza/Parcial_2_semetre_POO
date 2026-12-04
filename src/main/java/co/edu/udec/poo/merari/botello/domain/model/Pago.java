@@ -9,10 +9,12 @@ public class Pago {
         private String metodo_pago;
         private String estado_pago;
 
+        private Pedido pedido;
+
         public Pago() {
         }
 
-        public Pago(int id_pago, LocalDate fecha_pago, double monto, String metodo_pago, String estado_pago, String referencia_transaccion) {
+        public Pago(int id_pago, LocalDate fecha_pago, double monto, String metodo_pago, String estado_pago) {
 
             this.id_pago = id_pago;
             this.fecha_pago = fecha_pago;
@@ -59,6 +61,14 @@ public class Pago {
 
         public void setEstado_pago(String estado_pago) {
             this.estado_pago = estado_pago;
+        }
+
+        public Pedido getPedido() {
+            return pedido;
+        }
+
+        public void setPedido(Pedido pedido) {
+            this.pedido = pedido;
         }
 
         @Override

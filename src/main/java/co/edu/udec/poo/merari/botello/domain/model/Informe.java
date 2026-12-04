@@ -12,6 +12,8 @@ public class Informe {
     private String observaciones;
     private String responsable;
 
+    private Control_calidad control_calidad;
+
     public Informe() {
     }
 
@@ -80,6 +82,14 @@ public class Informe {
 
     public void setResponsable(String responsable) {
         this.responsable = responsable;
+    }
+
+    public Control_calidad getControl_calidad(){
+        return control_calidad;
+    }
+
+    public void setControl_calidad(Control_calidad control_calidad){
+        this.control_calidad = control_calidad;
     }
 
 

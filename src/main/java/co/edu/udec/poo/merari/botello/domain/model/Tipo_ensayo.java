@@ -1,4 +1,6 @@
 package co.edu.udec.poo.merari.botello.domain.model;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Tipo_ensayo {
 
@@ -7,7 +9,10 @@ public class Tipo_ensayo {
     private String norma_referencia;
     private String condiciones_minimas;
 
+    private List<Ensayo> ensayos;
+
     public Tipo_ensayo() {
+        this.ensayos = new ArrayList<>();
     }
 
     public Tipo_ensayo(int id_tipo_ensayo, String nombre, String norma_referencia, String condiciones_minimas)
@@ -16,6 +21,7 @@ public class Tipo_ensayo {
         this.nombre = nombre;
         this.norma_referencia = norma_referencia;
         this.condiciones_minimas = condiciones_minimas;
+        this.ensayos = new ArrayList<>();
     }
 
     public int getId_tipo_ensayo() {
@@ -50,12 +56,27 @@ public class Tipo_ensayo {
         this.condiciones_minimas = condiciones_minimas;
     }
 
+    public List<Ensayo> getEnsayos() {
+        return ensayos;
+    }
+
+    public void setEnsayos(List<Ensayo> ensayos) {
+        this.ensayos = ensayos;
+    }
+
+    public void agregarEnsayo(Ensayo ensayo) {
+        if (ensayo != null && !ensayos.contains(ensayo)) {
+            ensayos.add(ensayo);
+            ensayo.setTipo_ensayo(this);
+        }
+    }
+
     @Override
     public String toString() {
         return "Tipo de ensayo{" +
                 "id tipo de ensayo=" + id_tipo_ensayo +
                 ", nombre='" + nombre + '\'' +
                 ", norma de referencia='" + norma_referencia + '\'' +
-                ", condiciones minimas='" + condiciones_minimas;
+                ", condiciones minimas='" + condiciones_minimas+ '\'' ;
     }
 }

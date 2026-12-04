@@ -1,5 +1,8 @@
 package co.edu.udec.poo.merari.botello.domain.model;
 
+import java.util.List;
+import java.util.ArrayList;
+
 public class Laboratorio {
 
         private int id_laboratorio;
@@ -8,7 +11,10 @@ public class Laboratorio {
         private String responsable;
         private String estado;
 
+        private List<Control_calidad> controles_calidad;
+
         public Laboratorio() {
+            this.controles_calidad = new ArrayList<>();
         }
 
         public Laboratorio(int id_laboratorio, String nombre, String ubicacion, String responsable, String estado) {
@@ -18,6 +24,8 @@ public class Laboratorio {
             this.ubicacion = ubicacion;
             this.responsable = responsable;
             this.estado = estado;
+            this.controles_calidad = new ArrayList<>();
+
         }
 
         public int getId_laboratorio() {
@@ -58,6 +66,22 @@ public class Laboratorio {
 
         public void setEstado(String estado) {
             this.estado = estado;
+        }
+
+        public List<Control_calidad> getControles_calidad() {
+            return controles_calidad;
+        }
+
+        public void setControles_calidad(List<Control_calidad> controles_calidad) {
+            this.controles_calidad = controles_calidad;
+        }
+
+        public void agregarControlCalidad(Control_calidad control) {
+        if (control != null && !controles_calidad.contains(control)) {
+            controles_calidad.add(control);
+            control.setLaboratorio(this);
+        }
+
         }
 
         @Override

@@ -1,5 +1,8 @@
 package co.edu.udec.poo.merari.botello.domain.model;
 
+import java.util.List;
+import java.util.ArrayList;
+
 public class Proveedor {
     private int id_proveedor;
     private String nombre;
@@ -8,8 +11,10 @@ public class Proveedor {
     private String correo;
     private String direccion;
 
-    public Proveedor(){
+    private List<Productos> productos;
 
+    public Proveedor(){
+        this.productos = new ArrayList<>();
     }
 
     public Proveedor(int id_proveedor, String nombre, String nit, String telefono, String correo,String direccion){
@@ -19,6 +24,9 @@ public class Proveedor {
         this.telefono = telefono;
         this.correo= correo;
         this.direccion = direccion;
+
+        this.productos = new ArrayList<>();
+
     }
 
     public int getId_proveedor(){
@@ -58,6 +66,21 @@ public class Proveedor {
     }
     public void setDireccion(String direccion){
         this.direccion = direccion;
+    }
+
+    public List<Productos> getProductos() {
+        return productos;
+    }
+
+    public void setProductos(List<Productos> productos) {
+        this.productos = productos;
+    }
+
+    public void agregarProducto(Productos producto) {
+        if (producto != null && !productos.contains(producto)) {
+            productos.add(producto);
+            producto.setProveedor(this);
+        }
     }
 
     @Override

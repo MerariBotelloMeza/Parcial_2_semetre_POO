@@ -1,4 +1,6 @@
 package co.edu.udec.poo.merari.botello.domain.model;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Detalle_pedido {
 
@@ -8,7 +10,12 @@ public class Detalle_pedido {
         private double descuento;
         private double subtotal;
 
+        private Productos producto;
+        private List<Devolucion> devoluciones;
+        private Pedido pedido;
+
         public Detalle_pedido() {
+            this.devoluciones = new ArrayList<>();
         }
 
         public Detalle_pedido(int id_detalle, int cantidad,double precio_unitario, double descuento, double subtotal) {
@@ -18,6 +25,7 @@ public class Detalle_pedido {
             this.precio_unitario = precio_unitario;
             this.descuento = descuento;
             this.subtotal = subtotal;
+            this.devoluciones = new ArrayList<>();
         }
 
         public int getId_detalle() {
@@ -58,6 +66,39 @@ public class Detalle_pedido {
 
         public void setSubtotal(double subtotal) {
             this.subtotal = subtotal;
+        }
+
+        public Productos getProducto() {
+            return producto;
+        }
+
+        public void setProducto(Productos producto) {
+            this.producto = producto;
+        }
+
+        public List<Devolucion> getDevoluciones() {
+            return devoluciones;
+        }
+
+        public void setDevoluciones(List<Devolucion> devoluciones) {
+            this.devoluciones = devoluciones;
+        }
+
+        public void agregarDevolucion(Devolucion devolucion) {
+            if (devolucion != null
+                    && devolucion.getDetalle_pedido() == null
+                    && !devoluciones.contains(devolucion)) {
+
+                devoluciones.add(devolucion);
+                devolucion.setDetalle_pedido(this);
+            }
+        }
+        public Pedido getPedido() {
+            return pedido;
+        }
+
+        public void setPedido(Pedido pedido) {
+            this.pedido = pedido;
         }
 
         @Override

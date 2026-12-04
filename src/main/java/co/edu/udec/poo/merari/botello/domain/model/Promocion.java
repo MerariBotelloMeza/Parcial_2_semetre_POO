@@ -1,6 +1,8 @@
 package co.edu.udec.poo.merari.botello.domain.model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Promocion {
 
@@ -11,7 +13,12 @@ public class Promocion {
         private LocalDate fecha_fin;
         private String estado;
 
+        private List<Pedido> pedidos;
+        private List<Gasto> gastos;
+
         public Promocion() {
+            this.pedidos = new ArrayList<>();
+            this.gastos = new ArrayList<>();
         }
 
         public Promocion(int id_promocion, String nombre, double porcentaje_descuento, LocalDate fecha_inicio, LocalDate fecha_fin, String estado) {
@@ -22,6 +29,8 @@ public class Promocion {
             this.fecha_inicio = fecha_inicio;
             this.fecha_fin = fecha_fin;
             this.estado = estado;
+            this.pedidos = new ArrayList<>();
+            this.gastos = new ArrayList<>();
         }
 
         public int getId_promocion() {
@@ -70,6 +79,40 @@ public class Promocion {
 
         public void setEstado(String estado) {
             this.estado = estado;
+        }
+
+        public List<Pedido> getPedidos() {
+            return pedidos;
+        }
+
+        public void setPedidos(List<Pedido> pedidos) {
+            this.pedidos = pedidos;
+        }
+
+        public void agregarPedido(Pedido pedido) {
+            if (pedido != null && !pedidos.contains(pedido)) {
+                if (pedido.getPromocion() == null) {
+                    pedidos.add(pedido);
+                    pedido.setPromocion(this);
+                }
+            }
+        }
+
+        public List<Gasto> getGastos() {
+            return gastos;
+        }
+
+        public void setGastos(List<Gasto> gastos) {
+            this.gastos = gastos;
+        }
+
+        public void agregarGasto(Gasto gasto) {
+            if (gasto != null && !gastos.contains(gasto)) {
+                if (gasto.getPromocion() == null) {
+                    gastos.add(gasto);
+                    gasto.setPromocion(this);
+                }
+            }
         }
 
         @Override

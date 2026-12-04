@@ -1,18 +1,25 @@
 package co.edu.udec.poo.merari.botello.domain.model;
 
+
 public class Inventario {
         private int id_inventario;
         private int cantidad_stock;
         private int stock_minimo;
+        private Productos producto;
+
+        private Almacen almacen;
 
         public Inventario() {
+
         }
 
-        public Inventario(int id_inventario, int cantidad_stock, int stock_minimo) {
+        public Inventario(int id_inventario, int cantidad_stock, int stock_minimo, Almacen almacen) {
 
             this.id_inventario = id_inventario;
             this.cantidad_stock = cantidad_stock;
             this.stock_minimo = stock_minimo;
+            this.almacen = almacen;
+
         }
 
         public int getId_inventario() {
@@ -39,11 +46,28 @@ public class Inventario {
             this.stock_minimo = stock_minimo;
         }
 
+        public Almacen getAlmacen() {
+        return almacen;
+        }
+
+        public void setAlmacen(Almacen almacen) {
+        this.almacen = almacen;
+        }
+
+        public Productos getProducto() {
+        return producto;
+        }
+
+        public void setProducto(Productos producto) {
+        this.producto = producto;
+        }
+
         @Override
         public String toString() {
-            return "Inventario{" +
-                    "id_inventario=" + id_inventario +
-                    ", cantidad_stock=" + cantidad_stock +
-                    ", stock_minimo=" + stock_minimo ;
+            return "Inventario " +
+                    "id_inventario: " + id_inventario +
+                    ", cantidad de stock: " + cantidad_stock +
+                    ", stock de minimo: " + stock_minimo +
+                    ", almacen: " + (almacen != null ? almacen.getNombre() : "Sin asignar");
         }
 }

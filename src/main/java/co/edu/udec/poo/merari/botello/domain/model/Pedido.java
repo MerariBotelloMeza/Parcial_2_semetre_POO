@@ -1,6 +1,9 @@
 package co.edu.udec.poo.merari.botello.domain.model;
 import java.time.LocalDate;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Pedido {
 
         private int id_pedido;
@@ -16,7 +19,19 @@ public class Pedido {
         private String codigo_cupon;
         private String motivo_cancelacion;
 
+        private Promocion promocion;
+        private List<Detalle_pedido> detalles_pedido;
+        private List<Pago> pagos;
+        private Cliente cliente;
+        private List<Devolucion> devoluciones;
+        private Empleado vendedor;
+        private Empleado empleado_procesa;
+
         public Pedido() {
+            this.detalles_pedido = new ArrayList<>();
+            this.pagos = new ArrayList<>();
+            this.devoluciones = new ArrayList<>();
+
         }
 
         public Pedido(int id_pedido, LocalDate fecha_pedido,LocalDate fecha_entrega_prevista, LocalDate fecha_entrega_real, String estado, double total, double costo_envio, double descuento_total, String canal_venta, String region, String codigo_cupon, String motivo_cancelacion) {
@@ -33,6 +48,9 @@ public class Pedido {
             this.region = region;
             this.codigo_cupon = codigo_cupon;
             this.motivo_cancelacion = motivo_cancelacion;
+            this.detalles_pedido = new ArrayList<>();
+            this.pagos = new ArrayList<>();
+            this.devoluciones = new ArrayList<>();
         }
 
         public int getId_pedido() {
@@ -129,6 +147,87 @@ public class Pedido {
 
         public void setMotivo_cancelacion(String motivo_cancelacion) {
             this.motivo_cancelacion = motivo_cancelacion;
+        }
+
+        public List<Detalle_pedido> getDetalles_pedido() {
+            return detalles_pedido;
+        }
+
+        public void setDetalles_pedido(List<Detalle_pedido> detalles_pedido) {
+            this.detalles_pedido = detalles_pedido;
+        }
+
+        public void agregarDetallePedido(Detalle_pedido detalle) {
+            if (detalle != null && detalle.getPedido() == null
+                    && !detalles_pedido.contains(detalle)) {
+                detalles_pedido.add(detalle);
+                detalle.setPedido(this);
+            }
+        }
+
+        public List<Pago> getPagos() {
+            return pagos;
+        }
+
+        public void setPagos(List<Pago> pagos) {
+            this.pagos = pagos;
+        }
+
+        public void agregarPago(Pago pago) {
+            if (pago != null && !pagos.contains(pago)) {
+                pagos.add(pago);
+                pago.setPedido(this);
+            }
+        }
+
+        public Cliente getCliente() {
+            return cliente;
+        }
+
+        public void setCliente(Cliente cliente) {
+            this.cliente = cliente;
+        }
+
+        public Promocion getPromocion() {
+            return promocion;
+        }
+
+        public void setPromocion(Promocion promocion) {
+            this.promocion = promocion;
+        }
+
+        public List<Devolucion> getDevoluciones() {
+            return devoluciones;
+        }
+
+        public void setDevoluciones(List<Devolucion> devoluciones) {
+            this.devoluciones = devoluciones;
+        }
+
+        public void agregarDevolucion(Devolucion devolucion) {
+            if (devolucion != null
+                    && devolucion.getPedido() == null
+                    && !devoluciones.contains(devolucion)) {
+
+                devoluciones.add(devolucion);
+                devolucion.setPedido(this);
+            }
+        }
+
+        public Empleado getVendedor() {
+            return vendedor;
+        }
+
+        public void setVendedor(Empleado vendedor) {
+            this.vendedor = vendedor;
+        }
+
+        public Empleado getEmpleado_procesa() {
+            return empleado_procesa;
+        }
+
+        public void setEmpleado_procesa(Empleado empleado_procesa) {
+            this.empleado_procesa = empleado_procesa;
         }
 
         @Override

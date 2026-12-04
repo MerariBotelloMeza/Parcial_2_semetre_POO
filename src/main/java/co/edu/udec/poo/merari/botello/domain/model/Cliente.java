@@ -1,6 +1,8 @@
 package co.edu.udec.poo.merari.botello.domain.model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Cliente {
 
@@ -12,7 +14,10 @@ public class Cliente {
         private String direccion;
         private LocalDate fecha_registro;
 
+        private List<Pedido> pedidos;
+
         public Cliente() {
+            this.pedidos = new ArrayList<>();
         }
 
         public Cliente(int id_cliente, String nombre, String apellido,
@@ -26,6 +31,7 @@ public class Cliente {
             this.correo = correo;
             this.direccion = direccion;
             this.fecha_registro = fecha_registro;
+            this.pedidos = new ArrayList<>();
         }
 
         public int getId_cliente() {
@@ -82,6 +88,21 @@ public class Cliente {
 
         public void setFecha_registro(LocalDate fecha_registro) {
             this.fecha_registro = fecha_registro;
+        }
+
+        public List<Pedido> getPedidos() {
+            return pedidos;
+        }
+
+        public void setPedidos(List<Pedido> pedidos) {
+            this.pedidos = pedidos;
+        }
+
+        public void agregarPedido(Pedido pedido) {
+            if (pedido != null && !pedidos.contains(pedido)) {
+                pedidos.add(pedido);
+                pedido.setCliente(this);
+            }
         }
 
         @Override

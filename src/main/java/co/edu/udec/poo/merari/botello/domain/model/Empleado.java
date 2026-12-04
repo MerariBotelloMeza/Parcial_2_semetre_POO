@@ -1,6 +1,8 @@
 package co.edu.udec.poo.merari.botello.domain.model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Empleado {
 
@@ -14,7 +16,16 @@ public class Empleado {
         private LocalDate fecha_contratacion;
         private double salario;
 
+        private List<Gasto> gastos;
+        private List<Certificado_calidad> certificados;
+        private List<Pedido> pedidos_vendidos;
+        private List<Pedido> pedidos_procesados;
+
         public Empleado() {
+            this.gastos = new ArrayList<>();
+            this.certificados = new ArrayList<>();
+            this.pedidos_vendidos = new ArrayList<>();
+            this.pedidos_procesados = new ArrayList<>();
         }
 
         public Empleado(int id_empleado, String nombre, String apellido,String telefono, String correo, String cargo, String departamento, LocalDate fecha_contratacion, double salario) {
@@ -28,6 +39,10 @@ public class Empleado {
             this.departamento = departamento;
             this.fecha_contratacion = fecha_contratacion;
             this.salario = salario;
+            this.gastos = new ArrayList<>();
+            this.certificados = new ArrayList<>();
+            this.pedidos_vendidos = new ArrayList<>();
+            this.pedidos_procesados = new ArrayList<>();
         }
 
         public int getId_empleado() {
@@ -100,6 +115,67 @@ public class Empleado {
 
         public void setSalario(double salario) {
             this.salario = salario;
+        }
+
+        public List<Gasto> getGastos() {
+            return gastos;
+        }
+
+        public void setGastos(List<Gasto> gastos) {
+            this.gastos = gastos;
+        }
+
+        public void agregarGasto(Gasto gasto) {
+            if (gasto != null && !gastos.contains(gasto)) {
+                if (gasto.getEmpleado() == null) {
+                    gastos.add(gasto);
+                    gasto.setEmpleado(this);
+                }
+            }
+        }
+
+        public List<Certificado_calidad> getCertificados() {
+            return certificados;
+        }
+
+        public void setCertificados(List<Certificado_calidad> certificados) {
+            this.certificados = certificados;
+        }
+
+        public void agregarCertificado(Certificado_calidad certificado) {
+            if (certificado != null) {
+                certificado.asociarEmpleado(this);
+            }
+        }
+
+        public List<Pedido> getPedidos_vendidos() {
+            return pedidos_vendidos;
+        }
+
+        public void setPedidos_vendidos(List<Pedido> pedidos_vendidos) {
+            this.pedidos_vendidos = pedidos_vendidos;
+        }
+
+        public void agregarPedidoVendido(Pedido pedido) {
+            if (pedido != null && !pedidos_vendidos.contains(pedido)) {
+                pedidos_vendidos.add(pedido);
+                pedido.setVendedor(this);
+            }
+        }
+
+        public List<Pedido> getPedidos_procesados() {
+            return pedidos_procesados;
+        }
+
+        public void setPedidos_procesados(List<Pedido> pedidos_procesados) {
+            this.pedidos_procesados = pedidos_procesados;
+        }
+
+        public void agregarPedidoProcesado(Pedido pedido) {
+            if (pedido != null && !pedidos_procesados.contains(pedido)) {
+                pedidos_procesados.add(pedido);
+                pedido.setEmpleado_procesa(this);
+            }
         }
 
         @Override

@@ -1,4 +1,6 @@
 package co.edu.udec.poo.merari.botello.domain.model;
+import java.util.List;
+import java.util.ArrayList;
 
 public class Almacen {
 
@@ -7,8 +9,14 @@ public class Almacen {
         private String direccion;
         private String responsable;
         private String estado;
+        private List<Movimiento_inventario> movimientos;
+
+        private List<Inventario> inventarios;
 
         public Almacen() {
+            this.inventarios = new ArrayList<>();
+            this.movimientos = new ArrayList<>();
+
         }
 
         public Almacen(int id_almacen, String nombre, String direccion, String responsable, String estado) {
@@ -18,6 +26,8 @@ public class Almacen {
             this.direccion = direccion;
             this.responsable = responsable;
             this.estado = estado;
+            this.inventarios = new ArrayList<>();
+            this.movimientos = new ArrayList<>();
         }
 
         public int getId_almacen() {
@@ -60,6 +70,36 @@ public class Almacen {
             this.estado = estado;
         }
 
+        public List<Inventario> getInventarios() {
+        return inventarios;
+        }
+
+        public void setInventarios(List<Inventario> inventarios) {
+        this.inventarios = inventarios;
+        }
+
+        public void agregarInventario(Inventario inventario) {
+            if (inventario != null && !inventarios.contains(inventario)) {
+                inventarios.add(inventario);
+                inventario.setAlmacen(this);
+            }
+
+            }
+
+        public List<Movimiento_inventario> getMovimientos() {
+            return movimientos;
+        }
+
+        public void setMovimientos(List<Movimiento_inventario> movimientos) {
+            this.movimientos = movimientos;
+        }
+
+        public void agregarMovimiento(Movimiento_inventario movimiento) {
+            if (movimiento != null && !movimientos.contains(movimiento)) {
+                movimientos.add(movimiento);
+                movimiento.setAlmacen(this);
+            }
+        }
         @Override
         public String toString() {
             return "Almacen " +

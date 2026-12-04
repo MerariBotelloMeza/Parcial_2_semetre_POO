@@ -11,6 +11,9 @@ public class Gasto {
         private LocalDate fecha;
         private String metodo_pago;
 
+        private Promocion promocion;
+        private Empleado empleado;
+
         public Gasto() {
         }
 
@@ -70,6 +73,22 @@ public class Gasto {
 
         public void setMetodo_pago(String metodo_pago) {
             this.metodo_pago = metodo_pago;
+        }
+
+        public Promocion getPromocion() {
+            return promocion;
+        }
+
+        public void setPromocion(Promocion promocion) {
+            this.promocion = promocion;
+        }
+
+        public Empleado getEmpleado() {
+            return empleado;
+        }
+
+        public void setEmpleado(Empleado empleado) {
+            this.empleado = empleado;
         }
 
         @Override

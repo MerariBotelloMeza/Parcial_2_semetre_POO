@@ -10,6 +10,9 @@ public class Devolucion {
         private String motivo;
         private String estado_producto;
 
+        private Detalle_pedido detalle_pedido;
+        private Pedido pedido;
+
         public Devolucion() {
         }
 
@@ -61,6 +64,56 @@ public class Devolucion {
         public void setEstado_producto(String estado_producto) {
             this.estado_producto = estado_producto;
         }
+
+        public Detalle_pedido getDetalle_pedido() {
+            return detalle_pedido;
+        }
+
+        public void setDetalle_pedido(Detalle_pedido detalle_pedido) {
+            this.detalle_pedido = detalle_pedido;
+        }
+
+        public Pedido getPedido() {
+            return pedido;
+        }
+
+        public void setPedido(Pedido pedido) {
+            this.pedido = pedido;
+        }
+
+        public void asociarDetallePedido(Detalle_pedido detalle) {
+            if (detalle == null) {
+                return;
+            }
+
+            if (this.detalle_pedido != null
+                    && this.detalle_pedido != detalle) {
+                return;
+            }
+
+            this.detalle_pedido = detalle;
+
+            if (!detalle.getDevoluciones().contains(this)) {
+                detalle.getDevoluciones().add(this);
+            }
+        }
+
+        public void asociarPedido(Pedido pedido) {
+            if (pedido == null) {
+                return;
+            }
+
+            if (this.pedido != null && this.pedido != pedido) {
+                return;
+            }
+
+            this.pedido = pedido;
+
+            if (!pedido.getDevoluciones().contains(this)) {
+                pedido.getDevoluciones().add(this);
+            }
+        }
+
 
         @Override
         public String toString() {
