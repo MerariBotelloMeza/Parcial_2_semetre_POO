@@ -194,6 +194,10 @@ public class Pedido {
 
         public void setPromocion(Promocion promocion) {
             this.promocion = promocion;
+
+            if (promocion != null && !promocion.getPedidos().contains(this)) {
+                promocion.getPedidos().add(this);
+            }
         }
 
         public List<Devolucion> getDevoluciones() {
@@ -247,7 +251,15 @@ public class Pedido {
                     ", motivo de cancelacion: " + motivo_cancelacion +
                     ", cliente: " + (cliente != null
                     ? cliente.getNombre() + " " + cliente.getApellido()
-                    : "Sin cliente asociado");
+                    : "Sin cliente asociado")+
+                    "\nEmpleado vendedor: " + (vendedor != null
+                    ? vendedor.getNombre() + " " + vendedor.getApellido()
+                    : "Sin vendedor asociado") +
+                    "\nEmpleado procesador: " + (empleado_procesa != null
+                    ? empleado_procesa.getNombre() + " " + empleado_procesa.getApellido()
+                    : "Sin empleado procesador asociado")+
+                      "\nCantidad de detalles asociados: " + detalles_pedido.size()+
+                    "\nCantidad de pagos asociados: " + pagos.size();
         }
 
 }

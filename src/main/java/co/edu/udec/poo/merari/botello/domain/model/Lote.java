@@ -71,6 +71,10 @@ public class Lote {
 
         public void setProducto(Productos producto) {
             this.producto = producto;
+
+            if (producto != null && !producto.getLotes().contains(this)) {
+                producto.getLotes().add(this);
+            }
         }
 
         public List<Muestra> getMuestras() {
@@ -105,10 +109,13 @@ public class Lote {
 
         @Override
         public String toString() {
-            return " Lote " +
-                    "id_lote: " + id_lote +
-                    ", fecha de fabricacion: " + fecha_fabricacion +
-                    ", fecha de vencimiento: " + fecha_vencimiento +
-                    ", cantidad: " + cantidad ;
+            return "LOTE" +
+                    "\nID del lote: " + id_lote +
+                    "\nFecha de fabricación: " + fecha_fabricacion +
+                    "\nFecha de vencimiento: " + fecha_vencimiento +
+                    "\nCantidad: " + cantidad +
+                    "\nProducto asociado: " + (producto != null
+                    ? producto.getNombre()
+                    : "Sin producto asociado");
         }
 }

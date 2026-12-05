@@ -64,6 +64,7 @@ public class Categoria {
         return "la Categoria " +
                 "id de categoria: " + id_categoria +
                 ", nombre: " + nombre + '\'' +
-                ", descripcion: " + descripcion + '\'';
+                ", descripcion: " + descripcion +
+                "\nCantidad de productos asociados: " + productos.size();
     }
 }

@@ -1,6 +1,7 @@
 package co.edu.udec.poo.merari.botello.ui;
 import co.edu.udec.poo.merari.botello.DatosAplicacion;
 import co.edu.udec.poo.merari.botello.domain.model.Pago;
+import co.edu.udec.poo.merari.botello.domain.model.Pedido;
 
 import java.time.LocalDate;
 import java.util.Scanner;
@@ -61,11 +62,46 @@ public class GestionPagos {
             }
         }
 
+        if (datos.pedidos.isEmpty()) {
+            System.out.println("No hay pedidos registrados. Registre un pedido primero.");
+            return;
+        }
+
+        System.out.println("\n--- PEDIDOS DISPONIBLES ---");
+
+        for (Pedido pedido : datos.pedidos) {
+            System.out.println("ID: " + pedido.getId_pedido()
+                    + " | Cliente: " + (pedido.getCliente() != null
+                    ? pedido.getCliente().getNombre() + " " + pedido.getCliente().getApellido()
+                    : "Sin cliente"));
+        }
+
+        System.out.print("Ingrese el ID del pedido al que pertenece el pago: ");
+        int idPedido = Integer.parseInt(teclado.nextLine());
+
+        Pedido pedidoSeleccionado = null;
+
+        for (Pedido pedido : datos.pedidos) {
+            if (pedido.getId_pedido() == idPedido) {
+                pedidoSeleccionado = pedido;
+                break;
+            }
+        }
+
+        if (pedidoSeleccionado == null) {
+            System.out.println("No se encontró el pedido.");
+            return;
+        }
+
         System.out.print("Ingrese la fecha del pago (AAAA-MM-DD): ");
         LocalDate fecha = LocalDate.parse(teclado.nextLine());
 
         System.out.print("Ingrese el monto: ");
         double monto = Double.parseDouble(teclado.nextLine());
+        if (monto <= 0) {
+            System.out.println("El monto debe ser mayor que cero.");
+            return;
+        }
 
         System.out.print("Ingrese el método de pago: ");
         String metodo = teclado.nextLine();
@@ -76,6 +112,8 @@ public class GestionPagos {
         Pago nuevoPago = new Pago(
                 id, fecha, monto, metodo, estado
         );
+
+        pedidoSeleccionado.agregarPago(nuevoPago);
 
         datos.pagos.add(nuevoPago);
 

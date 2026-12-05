@@ -81,6 +81,10 @@ public class Gasto {
 
         public void setPromocion(Promocion promocion) {
             this.promocion = promocion;
+
+            if (promocion != null && !promocion.getGastos().contains(this)) {
+                promocion.getGastos().add(this);
+            }
         }
 
         public Empleado getEmpleado() {
@@ -89,6 +93,10 @@ public class Gasto {
 
         public void setEmpleado(Empleado empleado) {
             this.empleado = empleado;
+
+            if (empleado != null && !empleado.getGastos().contains(this)) {
+                empleado.getGastos().add(this);
+            }
         }
 
         @Override
@@ -99,7 +107,13 @@ public class Gasto {
                     ", descripcion: " + descripcion + '\'' +
                     ", monto: " + monto +
                     ", fecha: " + fecha +
-                    ", metodo de pago: " + metodo_pago ;
+                    ", metodo de pago: " + metodo_pago +
+                    "\nPromoción: " + (promocion != null
+                    ? promocion.getNombre()
+                    : "Sin promoción asociada") +
+                    "\nEmpleado responsable: " + (empleado != null
+                    ? empleado.getNombre() + " " + empleado.getApellido()
+                    : "Sin empleado asociado");
         }
 
 }

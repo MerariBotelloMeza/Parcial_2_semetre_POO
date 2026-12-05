@@ -59,14 +59,23 @@ public class Inventario {
 
         public void setProducto(Productos producto) {
         this.producto = producto;
+
+        if (producto != null && !producto.getInventarios().contains(this)) {
+            producto.getInventarios().add(this);
+        }
         }
 
         @Override
         public String toString() {
-            return "Inventario " +
-                    "id de inventario: " + id_inventario +
-                    ", cantidad de stock: " + cantidad_stock +
-                    ", stock de minimo: " + stock_minimo +
-                    ", almacen: " + (almacen != null ? almacen.getNombre() : "Sin asignar");
+            return "INVENTARIO" +
+                    "\nID de inventario: " + id_inventario +
+                    "\nCantidad de stock: " + cantidad_stock +
+                    "\nStock mínimo: " + stock_minimo +
+                    "\nProducto: " + (producto != null
+                    ? producto.getNombre()
+                    : "Sin producto asociado") +
+                    "\nAlmacén: " + (almacen != null
+                    ? almacen.getNombre()
+                    : "Sin almacén asociado");
         }
 }

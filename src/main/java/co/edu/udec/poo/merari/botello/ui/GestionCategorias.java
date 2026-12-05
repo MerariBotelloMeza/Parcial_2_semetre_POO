@@ -67,9 +67,17 @@ public class GestionCategorias {
 
         System.out.print("Nombre: ");
         String nombre = teclado.nextLine();
+        if (nombre.trim().isEmpty()) {
+            System.out.println("El nombre de la categoría no puede estar vacío.");
+            return;
+        }
 
         System.out.print("Descripcion: ");
         String descripcion = teclado.nextLine();
+        if (descripcion.trim().isEmpty()) {
+            System.out.println("La descripción no puede estar vacía.");
+            return;
+        }
 
         Categoria nuevaCategoria = new Categoria(
                 id, nombre, descripcion

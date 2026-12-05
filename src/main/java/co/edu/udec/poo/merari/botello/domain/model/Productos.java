@@ -91,6 +91,7 @@ public class Productos {
     public void setDescuento_actual(double descuento_actual){
 
         this.descuento_actual = descuento_actual;
+
     }
     public List<Inventario> getInventarios() {
         return inventarios;
@@ -102,6 +103,9 @@ public class Productos {
     public void agregarInventario(Inventario inventario) {
         if (inventario != null && !inventarios.contains(inventario)) {
             inventarios.add(inventario);
+        }
+
+        if (inventario != null && inventario.getProducto() != this) {
             inventario.setProducto(this);
         }
     }
@@ -125,6 +129,10 @@ public class Productos {
 
     public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
+
+        if (categoria != null && !categoria.getProductos().contains(this)) {
+            categoria.getProductos().add(this);
+        }
     }
 
     public Proveedor getProveedor() {
@@ -133,6 +141,10 @@ public class Productos {
 
     public void setProveedor(Proveedor proveedor) {
         this.proveedor = proveedor;
+
+        if (proveedor != null && !proveedor.getProductos().contains(this)) {
+            proveedor.getProductos().add(this);
+        }
     }
 
     public List<Busqueda_producto> getBusquedas() {
@@ -176,18 +188,30 @@ public class Productos {
     public void agregarLote(Lote lote) {
         if (lote != null && !lotes.contains(lote)) {
             lotes.add(lote);
+        }
+
+        if (lote != null && lote.getProducto() != this) {
             lote.setProducto(this);
         }
     }
 
     @Override
     public String toString() {
-        return "el producto:  " +
-                "id_producto:" + id_producto +
-                ", nombre:'" + nombre + '\'' +
-                ", marca:'" + marca + '\'' +
-                ", precio de venta: " + precio_venta +
-                ", costo de compra: " + costo_compra +
-                ", descuento actual: " + descuento_actual;
+        return "PRODUCTO" +
+                "\nID del producto: " + id_producto +
+                "\nNombre: " + nombre +
+                "\nMarca: " + marca +
+                "\nPrecio de venta: " + precio_venta +
+                "\nCosto de compra: " + costo_compra +
+                "\nDescuento actual: " + descuento_actual + "%" +
+                "\nCategoría: " + (categoria != null
+                ? categoria.getNombre()
+                : "Sin categoría asociada")+
+                "\nProveedor: " + (proveedor != null
+                ? proveedor.getNombre()
+                : "Sin proveedor asociado")+
+                "\nCantidad de inventarios asociados: " + inventarios.size()+
+                "\nCantidad de detalles de pedidos asociados: " + detalles_pedido.size() +
+                "\nCantidad de lotes asociados: " + lotes.size();
     }
 }

@@ -69,16 +69,23 @@ public class Pago {
 
         public void setPedido(Pedido pedido) {
             this.pedido = pedido;
+
+            if (pedido != null && !pedido.getPagos().contains(this)) {
+                pedido.getPagos().add(this);
+            }
         }
 
         @Override
         public String toString() {
-            return "Pago{" +
-                    "id_pago=" + id_pago +
-                    ", fecha_pago=" + fecha_pago +
-                    ", monto=" + monto +
-                    ", metodo_pago='" + metodo_pago + '\'' +
-                    ", estado_pago='" + estado_pago + '\'';
+            return "PAGO 🤑" +
+                    "\nID del pago: " + id_pago +
+                    "\nFecha de pago: " + fecha_pago +
+                    "\nMonto: " + monto +
+                    "\nMétodo de pago: " + metodo_pago +
+                    "\nEstado del pago: " + estado_pago +
+                    "\nPedido asociado: " + (pedido != null
+                    ? pedido.getId_pedido()
+                    : "Sin pedido asociado");
         }
 
 }

@@ -79,18 +79,22 @@ public class Proveedor {
     public void agregarProducto(Productos producto) {
         if (producto != null && !productos.contains(producto)) {
             productos.add(producto);
+        }
+
+        if (producto != null && producto.getProveedor() != this) {
             producto.setProveedor(this);
         }
     }
 
     @Override
     public String toString() {
-        return "El Proveedor " +
-                "id de proveedor: " + id_proveedor +
-                ", nombre: " + nombre + '\'' +
-                ", nit: " + nit + '\'' +
-                ", telefono: " + telefono + '\'' +
-                ", correo: " + correo + '\'' +
-                ", direccion: " + direccion + '\'';
+        return "PROVEEDOR" +
+                "\nID del proveedor: " + id_proveedor +
+                "\nNombre: " + nombre +
+                "\nNIT: " + nit +
+                "\nTeléfono: " + telefono +
+                "\nCorreo: " + correo +
+                "\nDirección: " + direccion +
+                "\nCantidad de productos asociados: " + productos.size();
     }
 }

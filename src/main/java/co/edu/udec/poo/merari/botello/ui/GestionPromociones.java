@@ -64,15 +64,27 @@ public class GestionPromociones {
 
         System.out.print("Ingrese el nombre de la promoción: ");
         String nombre = teclado.nextLine();
+        if (nombre.trim().isEmpty()) {
+            System.out.println("El nombre de la promoción no puede estar vacío.");
+            return;
+        }
 
         System.out.print("Ingrese el porcentaje de descuento: ");
         double porcentaje = Double.parseDouble(teclado.nextLine());
+        if (porcentaje < 0 || porcentaje > 100) {
+            System.out.println("El descuento debe estar entre 0 y 100.");
+            return;
+        }
 
         System.out.print("Ingrese la fecha de inicio (AAAA-MM-DD): ");
         LocalDate fechaInicio = LocalDate.parse(teclado.nextLine());
 
         System.out.print("Ingrese la fecha de finalización (AAAA-MM-DD): ");
         LocalDate fechaFin = LocalDate.parse(teclado.nextLine());
+        if (fechaFin.isBefore(fechaInicio)) {
+            System.out.println("La fecha de finalización no puede ser anterior a la fecha de inicio.");
+            return;
+        }
 
         System.out.print("Ingrese el estado de la promoción: ");
         String estado = teclado.nextLine();

@@ -123,12 +123,19 @@ public class Certificado_calidad {
 
         @Override
         public String toString() {
-            return "Certificado de calidad " +
-                    "id_certificado: " + id_certificado +
-                    ", codigo de certificado: '" + codigo_certificado + '\'' +
-                    ", fecha de emision: " + fecha_emision +
-                    ", fecha de vencimiento: " + fecha_vencimiento +
-                    ", norma de aplicada: " + norma_aplicada + '\'' +
-                    ", responsable: " + responsable;
-        }
+            return "CERTIFICADO DE CALIDAD" +
+                    "\nID del certificado: " + id_certificado +
+                    "\nCódigo del certificado: " + codigo_certificado +
+                    "\nFecha de emisión: " + fecha_emision +
+                    "\nFecha de vencimiento: " + fecha_vencimiento +
+                    "\nNorma aplicada: " + norma_aplicada +
+                    "\nResponsable: " + responsable +
+                    "\nFecha de firma: " + fecha_firma +
+                    "\nEmpleado asociado: " + (empleado != null
+                    ? empleado.getNombre() + " " + empleado.getApellido()
+                    : "Sin empleado asociado") +
+                    "\nControl de calidad: " + (control_calidad != null
+                    ? control_calidad.getId_control()
+                    : "Sin control de calidad asociado");
+    }
 }

@@ -108,14 +108,10 @@ public class GestionLotes {
             return;
         }
 
-        Lote nuevoLote = new Lote(
-                id,
-                fechaFabricacion,
-                fechaVencimiento,
-                cantidad
+        Lote nuevoLote = new Lote(id, fechaFabricacion, fechaVencimiento, cantidad
         );
 
-        nuevoLote.setProducto(productoSeleccionado);
+        productoSeleccionado.agregarLote(nuevoLote);
 
         datos.lotes.add(nuevoLote);
 

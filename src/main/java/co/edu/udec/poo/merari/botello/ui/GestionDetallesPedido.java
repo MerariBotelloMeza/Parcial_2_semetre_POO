@@ -132,8 +132,14 @@ public class GestionDetallesPedido {
         System.out.print("Ingrese el descuento: ");
         double descuento = Double.parseDouble(teclado.nextLine());
 
-        System.out.print("Ingrese el subtotal: ");
-        double subtotal = Double.parseDouble(teclado.nextLine());
+        double subtotal = (cantidad * precio) - descuento;
+
+        System.out.println("Subtotal calculado: " + subtotal);
+
+        if (cantidad <= 0 || precio < 0 || descuento < 0 || subtotal < 0) {
+            System.out.println("Los valores ingresados no son válidos.");
+            return;
+        }
 
         Detalle_pedido nuevoDetalle = new Detalle_pedido(
                 id, cantidad, precio, descuento, subtotal

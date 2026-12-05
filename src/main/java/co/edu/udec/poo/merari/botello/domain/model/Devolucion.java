@@ -70,7 +70,7 @@ public class Devolucion {
         }
 
         public void setDetalle_pedido(Detalle_pedido detalle_pedido) {
-            this.detalle_pedido = detalle_pedido;
+            asociarDetallePedido(detalle_pedido);
         }
 
         public Pedido getPedido() {
@@ -78,7 +78,7 @@ public class Devolucion {
         }
 
         public void setPedido(Pedido pedido) {
-            this.pedido = pedido;
+            asociarPedido(pedido);
         }
 
         public void asociarDetallePedido(Detalle_pedido detalle) {
@@ -117,11 +117,15 @@ public class Devolucion {
 
         @Override
         public String toString() {
-            return "Devolucion " +
-                    "id de devolucion: " + id_devolucion +
-                    ", fecha de devolucion: " + fecha_devolucion +
-                    ", cantidad: " + cantidad +
-                    ", motivo: " + motivo + '\'' +
-                    ", estado del producto: " + estado_producto;
+            return "DEVOLUCIÓN" +
+                    "\nID de devolución: " + id_devolucion +
+                    "\nFecha de devolución: " + fecha_devolucion +
+                    "\nCantidad: " + cantidad +
+                    "\nMotivo: " + motivo +
+                    "\nEstado del producto: " + estado_producto +
+                    "\nID del detalle: " + (detalle_pedido != null
+                    ? detalle_pedido.getId_detalle() : "Sin detalle asociado") +
+                    "\nID del pedido: " + (pedido != null
+                    ? pedido.getId_pedido() : "Sin pedido asociado");
         }
 }

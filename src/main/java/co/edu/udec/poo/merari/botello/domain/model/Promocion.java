@@ -89,14 +89,13 @@ public class Promocion {
             this.pedidos = pedidos;
         }
 
-        public void agregarPedido(Pedido pedido) {
-            if (pedido != null && !pedidos.contains(pedido)) {
-                if (pedido.getPromocion() == null) {
+         public void agregarPedido(Pedido pedido) {
+                if (pedido != null && pedido.getPromocion() == null
+                        && !pedidos.contains(pedido)) {
                     pedidos.add(pedido);
                     pedido.setPromocion(this);
                 }
             }
-        }
 
         public List<Gasto> getGastos() {
             return gastos;
@@ -107,23 +106,24 @@ public class Promocion {
         }
 
         public void agregarGasto(Gasto gasto) {
-            if (gasto != null && !gastos.contains(gasto)) {
-                if (gasto.getPromocion() == null) {
-                    gastos.add(gasto);
-                    gasto.setPromocion(this);
-                }
+            if (gasto != null && gasto.getPromocion() == null
+                    && !gastos.contains(gasto)) {
+                gastos.add(gasto);
+                gasto.setPromocion(this);
             }
         }
 
         @Override
         public String toString() {
-            return "La Promocion " +
-                    "id de promocion: " + id_promocion +
-                    ", nombre: " + nombre + '\'' +
-                    ", porcentaje de descuento: " + porcentaje_descuento +
-                    ", fecha de inicio: " + fecha_inicio +
-                    ", fecha de fin: " + fecha_fin +
-                    ", estado: " + estado;
+            return "PROMOCIÓN" +
+                    "\nID: " + id_promocion +
+                    "\nNombre: " + nombre +
+                    "\nPorcentaje de descuento: " + porcentaje_descuento + "%" +
+                    "\nFecha de inicio: " + fecha_inicio +
+                    "\nFecha de fin: " + fecha_fin +
+                    "\nEstado: " + estado +
+                    "\nPedidos asociados: " + pedidos.size() +
+                    "\nGastos asociados: " + gastos.size();
         }
 
 }

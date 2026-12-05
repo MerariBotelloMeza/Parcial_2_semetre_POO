@@ -69,6 +69,16 @@ public class GestionInventario {
         System.out.print("Ingrese el stock mínimo: ");
         int stockMinimo = Integer.parseInt(teclado.nextLine());
 
+        if (cantidad < 0 || stockMinimo < 0) {
+            System.out.println("Las cantidades de stock no pueden ser negativas.");
+            return;
+        }
+
+        if (stockMinimo > cantidad) {
+            System.out.println("El stock mínimo no puede superar la cantidad disponible.");
+            return;
+        }
+
         if (datos.productos.isEmpty()) {
             System.out.println("No hay productos registrados. Registre un producto primero.");
             return;

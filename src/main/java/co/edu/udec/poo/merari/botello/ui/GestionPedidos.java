@@ -3,6 +3,8 @@ package co.edu.udec.poo.merari.botello.ui;
 import co.edu.udec.poo.merari.botello.domain.model.Pedido;
 import co.edu.udec.poo.merari.botello.DatosAplicacion;
 import co.edu.udec.poo.merari.botello.domain.model.Cliente;
+import co.edu.udec.poo.merari.botello.domain.model.Promocion;
+import co.edu.udec.poo.merari.botello.domain.model.Empleado;
 
 import java.time.LocalDate;
 
@@ -100,6 +102,96 @@ public class GestionPedidos {
             return;
         }
 
+        Empleado vendedorSeleccionado = null;
+
+        if (!datos.empleados.isEmpty()) {
+            System.out.println("\n--- EMPLEADOS DISPONIBLES ---");
+
+            for (Empleado empleado : datos.empleados) {
+                System.out.println(
+                        "ID: " + empleado.getId_empleado()
+                                + " | Nombre: " + empleado.getNombre()
+                                + " " + empleado.getApellido()
+                );
+            }
+
+            System.out.print("ID del empleado vendedor (0 si no aplica): ");
+            int idVendedor = teclado.nextInt();
+            teclado.nextLine();
+
+            if (idVendedor != 0) {
+                for (Empleado empleado : datos.empleados) {
+                    if (empleado.getId_empleado() == idVendedor) {
+                        vendedorSeleccionado = empleado;
+                        break;
+                    }
+                }
+
+                if (vendedorSeleccionado == null) {
+                    System.out.println("No se encontró ese empleado.");
+                    return;
+                }
+            }
+        }
+
+        Empleado procesadorSeleccionado = null;
+
+        if (!datos.empleados.isEmpty()) {
+            System.out.println("\n--- SELECCIONAR EMPLEADO PROCESADOR ---");
+
+            System.out.print("ID del empleado procesador (0 si no aplica): ");
+            int idProcesador = teclado.nextInt();
+            teclado.nextLine();
+
+            if (idProcesador != 0) {
+                for (Empleado empleado : datos.empleados) {
+                    if (empleado.getId_empleado() == idProcesador) {
+                        procesadorSeleccionado = empleado;
+                        break;
+                    }
+                }
+
+                if (procesadorSeleccionado == null) {
+                    System.out.println("No se encontró ese empleado.");
+                    return;
+                }
+            }
+        }
+
+        Promocion promocionSeleccionada = null;
+
+        if (!datos.promociones.isEmpty()) {
+
+            System.out.println("\n--- PROMOCIONES DISPONIBLES ---");
+
+            for (Promocion promocion : datos.promociones) {
+                System.out.println("ID: " + promocion.getId_promocion()
+                        + " | Nombre: " + promocion.getNombre()
+                        + " | Descuento: " + promocion.getPorcentaje_descuento() + "%");
+            }
+
+            System.out.print("Ingrese el ID de la promoción (0 si no aplica): ");
+            int idPromocion = teclado.nextInt();
+            teclado.nextLine();
+
+            if (idPromocion != 0) {
+                for (Promocion promocion : datos.promociones) {
+                    if (promocion.getId_promocion() == idPromocion) {
+                        promocionSeleccionada = promocion;
+                        break;
+                    }
+                }
+
+                if (promocionSeleccionada == null) {
+                    System.out.println("No se encontró la promoción.");
+                    return;
+                }
+            }
+
+        } else {
+            System.out.println("No hay promociones registradas. El pedido continuará sin promoción.");
+        }
+
         System.out.print("Fecha del pedido (AAAA-MM-DD): ");
         LocalDate fechaPedido = LocalDate.parse(teclado.nextLine());
 
@@ -142,6 +234,18 @@ public class GestionPedidos {
         );
 
         clienteSeleccionado.agregarPedido(nuevoPedido);
+
+        if (promocionSeleccionada != null) {
+            promocionSeleccionada.agregarPedido(nuevoPedido);
+        }
+
+        if (vendedorSeleccionado != null) {
+            vendedorSeleccionado.agregarPedidoVendido(nuevoPedido);
+        }
+
+        if (procesadorSeleccionado != null) {
+            procesadorSeleccionado.agregarPedidoProcesado(nuevoPedido);
+        }
 
         datos.pedidos.add(nuevoPedido);
 

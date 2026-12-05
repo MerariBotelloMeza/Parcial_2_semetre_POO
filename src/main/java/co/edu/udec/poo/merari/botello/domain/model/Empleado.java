@@ -126,11 +126,10 @@ public class Empleado {
         }
 
         public void agregarGasto(Gasto gasto) {
-            if (gasto != null && !gastos.contains(gasto)) {
-                if (gasto.getEmpleado() == null) {
-                    gastos.add(gasto);
-                    gasto.setEmpleado(this);
-                }
+            if (gasto != null && gasto.getEmpleado() == null
+                    && !gastos.contains(gasto)) {
+                gastos.add(gasto);
+                gasto.setEmpleado(this);
             }
         }
 

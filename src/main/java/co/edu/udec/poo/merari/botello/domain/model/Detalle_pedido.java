@@ -74,6 +74,10 @@ public class Detalle_pedido {
 
         public void setProducto(Productos producto) {
             this.producto = producto;
+
+            if (producto != null && !producto.getDetalles_pedido().contains(this)) {
+                producto.getDetalles_pedido().add(this);
+            }
         }
 
         public List<Devolucion> getDevoluciones() {
@@ -98,17 +102,28 @@ public class Detalle_pedido {
         }
 
         public void setPedido(Pedido pedido) {
+
             this.pedido = pedido;
+
+            if (pedido != null && !pedido.getDetalles_pedido().contains(this)) {
+                pedido.getDetalles_pedido().add(this);
+            }
         }
 
         @Override
         public String toString() {
-            return "Detalle del pedido " +
-                    "id de detalle: " + id_detalle +
-                    ", cantidad: " + cantidad +
-                    ", precio unitario: " + precio_unitario +
-                    ", descuento: " + descuento +
-                    ", subtotal: " + subtotal;
+            return "DETALLE DEL PEDIDO" +
+                    "\nID del detalle: " + id_detalle +
+                    "\nCantidad: " + cantidad +
+                    "\nPrecio unitario: " + precio_unitario +
+                    "\nDescuento: " + descuento +
+                    "\nSubtotal: " + subtotal +
+                    "\nProducto: " + (producto != null
+                    ? producto.getNombre()
+                    : "Sin producto asociado") +
+                    "\nPedido asociado: " + (pedido != null
+                    ? pedido.getId_pedido()
+                    : "Sin pedido asociado");
         }
 
 }

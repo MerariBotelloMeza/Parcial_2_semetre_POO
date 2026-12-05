@@ -80,6 +80,14 @@ public class GestionProveedores {
         System.out.print("Direccion: ");
         String direccion = teclado.nextLine();
 
+        if (nombre.trim().isEmpty() || nit.trim().isEmpty()
+                || telefono.trim().isEmpty() || correo.trim().isEmpty()
+                || direccion.trim().isEmpty()) {
+
+            System.out.println("Todos los campos son obligatorios.");
+            return;
+        }
+
         Proveedor nuevoProveedor = new Proveedor(
                 id, nombre, nit, telefono, correo, direccion
         );

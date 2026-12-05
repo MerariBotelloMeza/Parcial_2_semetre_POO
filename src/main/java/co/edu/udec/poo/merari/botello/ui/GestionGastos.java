@@ -2,6 +2,8 @@ package co.edu.udec.poo.merari.botello.ui;
 
 import co.edu.udec.poo.merari.botello.domain.model.Gasto;
 import co.edu.udec.poo.merari.botello.DatosAplicacion;
+import co.edu.udec.poo.merari.botello.domain.model.Promocion;
+import co.edu.udec.poo.merari.botello.domain.model.Empleado;
 
 
 import java.time.LocalDate;
@@ -81,6 +83,77 @@ public class GestionGastos {
         Gasto nuevoGasto = new Gasto(
                 id, concepto, descripcion, monto, fecha, metodoPago
         );
+
+        if (datos.empleados.isEmpty()) {
+            System.out.println("No hay empleados registrados. El gasto quedará sin empleado asociado.");
+        } else {
+            System.out.println("\n--- EMPLEADOS DISPONIBLES ---");
+
+            for (Empleado empleado : datos.empleados) {
+                System.out.println(
+                        "ID: " + empleado.getId_empleado()
+                                + " | Nombre: " + empleado.getNombre()
+                                + " " + empleado.getApellido()
+                );
+            }
+
+            System.out.print("Ingrese el ID del empleado responsable (0 si no aplica): ");
+            int idEmpleado = Integer.parseInt(teclado.nextLine());
+
+            if (idEmpleado != 0) {
+                Empleado empleadoSeleccionado = null;
+
+                for (Empleado empleado : datos.empleados) {
+                    if (empleado.getId_empleado() == idEmpleado) {
+                        empleadoSeleccionado = empleado;
+                        break;
+                    }
+                }
+
+                if (empleadoSeleccionado == null) {
+                    System.out.println("No se encontró ese empleado.");
+                    return;
+                }
+
+                empleadoSeleccionado.agregarGasto(nuevoGasto);
+            }
+        }
+
+        Promocion promocionSeleccionada = null;
+
+        if (!datos.promociones.isEmpty()) {
+            System.out.println("\n--- PROMOCIONES DISPONIBLES ---");
+
+            for (Promocion promocion : datos.promociones) {
+                System.out.println(
+                        "ID: " + promocion.getId_promocion()
+                                + " | Nombre: " + promocion.getNombre()
+                );
+            }
+
+            System.out.print("Ingrese el ID de la promoción (0 si no aplica): ");
+            int idPromocion = Integer.parseInt(teclado.nextLine());
+
+            if (idPromocion != 0) {
+                for (Promocion promocion : datos.promociones) {
+                    if (promocion.getId_promocion() == idPromocion) {
+                        promocionSeleccionada = promocion;
+                        break;
+                    }
+                }
+
+                if (promocionSeleccionada == null) {
+                    System.out.println("No se encontró esa promoción.");
+                    return;
+                }
+            }
+        } else {
+            System.out.println("No hay promociones registradas. El gasto continuará sin promoción.");
+        }
+
+        if (promocionSeleccionada != null) {
+            promocionSeleccionada.agregarGasto(nuevoGasto);
+        }
 
         datos.gastos.add(nuevoGasto);
 

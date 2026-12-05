@@ -110,6 +110,20 @@ public class GestionDevoluciones {
         System.out.print("Ingrese la cantidad devuelta: ");
         int cantidad = Integer.parseInt(teclado.nextLine());
 
+        int cantidadYaDevuelta = 0;
+
+        for (Devolucion devolucion : detalleSeleccionado.getDevoluciones()) {
+            cantidadYaDevuelta += devolucion.getCantidad();
+        }
+
+        int cantidadDisponible = detalleSeleccionado.getCantidad() - cantidadYaDevuelta;
+
+        if (cantidad <= 0 || cantidad > cantidadDisponible) {
+            System.out.println("Cantidad no válida.");
+            System.out.println("Cantidad disponible para devolución: " + cantidadDisponible);
+            return;
+        }
+
         System.out.print("Ingrese el motivo de la devolución: ");
         String motivo = teclado.nextLine();
 
