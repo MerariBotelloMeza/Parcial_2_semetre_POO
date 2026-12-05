@@ -244,7 +244,10 @@ public class Pedido {
                     ", canal de venta: " + canal_venta + '\'' +
                     ", region: " + region + '\'' +
                     ", codigo de cupon: " + codigo_cupon + '\'' +
-                    ", motivo de cancelacion: " + motivo_cancelacion ;
+                    ", motivo de cancelacion: " + motivo_cancelacion +
+                    ", cliente: " + (cliente != null
+                    ? cliente.getNombre() + " " + cliente.getApellido()
+                    : "Sin cliente asociado");
         }
 
 }

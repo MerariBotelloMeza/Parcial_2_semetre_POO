@@ -129,10 +129,10 @@ public class Ensayo {
         public String toString() {
             return "Ensayo " +
                     "id de ensayo: " + id_ensayo +
-                    ", nombre: '" + nombre + '\'' +
+                    ", nombre: " + nombre + '\'' +
                     ", fecha de realizacion: " + fecha_realizacion +
-                    ", resultado: '" + resultado + '\'' +
-                    ", observaciones: '" + observaciones
+                    ", resultado: " + resultado + '\'' +
+                    ", observaciones: " + observaciones
                     ;
         }
 }

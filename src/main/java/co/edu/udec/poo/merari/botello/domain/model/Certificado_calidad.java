@@ -128,7 +128,7 @@ public class Certificado_calidad {
                     ", codigo de certificado: '" + codigo_certificado + '\'' +
                     ", fecha de emision: " + fecha_emision +
                     ", fecha de vencimiento: " + fecha_vencimiento +
-                    ", norma de aplicada: '" + norma_aplicada + '\'' +
-                    ", responsable: '" + responsable;
+                    ", norma de aplicada: " + norma_aplicada + '\'' +
+                    ", responsable: " + responsable;
         }
 }

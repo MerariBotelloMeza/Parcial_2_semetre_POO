@@ -80,5 +80,4 @@ public class Movimiento_inventario {
                     ", cantidad: " + cantidad +
                     ", fecha de movimiento=" + fecha_movimiento;
         }
-
 }

@@ -1,6 +1,5 @@
 package co.edu.udec.poo.merari.botello.domain.model;
 
-
 public class Inventario {
         private int id_inventario;
         private int cantidad_stock;
@@ -65,7 +64,7 @@ public class Inventario {
         @Override
         public String toString() {
             return "Inventario " +
-                    "id_inventario: " + id_inventario +
+                    "id de inventario: " + id_inventario +
                     ", cantidad de stock: " + cantidad_stock +
                     ", stock de minimo: " + stock_minimo +
                     ", almacen: " + (almacen != null ? almacen.getNombre() : "Sin asignar");

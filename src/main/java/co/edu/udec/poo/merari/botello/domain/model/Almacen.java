@@ -104,10 +104,10 @@ public class Almacen {
         public String toString() {
             return "Almacen " +
                     "id de almacen: " + id_almacen +
-                    ", nombre: '" + nombre + '\'' +
-                    ", direccion: '" + direccion + '\'' +
-                    ", responsable: '" + responsable + '\'' +
-                    ", estado: '" + estado ;
+                    ", nombre: " + nombre + '\'' +
+                    ", direccion: " + direccion + '\'' +
+                    ", responsable: " + responsable + '\'' +
+                    ", estado: " + estado ;
         }
 
 }

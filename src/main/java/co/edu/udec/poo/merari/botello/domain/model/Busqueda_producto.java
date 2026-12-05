@@ -76,9 +76,9 @@ public class Busqueda_producto {
         public String toString() {
             return "Busqueda de producto " +
                     "id de busqueda: " + id_busqueda +
-                    ", termino de busqueda: '" + termino_busqueda + '\'' +
+                    ", termino de busqueda: " + termino_busqueda + '\'' +
                     ", fecha de busqueda: " + fecha_busqueda +
                     ", cantidad de resultados: " + cantidad_resultados +
-                    ", filtro aplicado: '" + filtro_aplicado;
+                    ", filtro aplicado: " + filtro_aplicado;
         }
 }

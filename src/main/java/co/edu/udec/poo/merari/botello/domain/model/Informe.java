@@ -97,11 +97,11 @@ public class Informe {
     public String toString() {
         return "Informe " +
                 "id de informe: " + id_informe +
-                ", codigo de informe: '" + codigo_informe + '\'' +
+                ", codigo de informe: " + codigo_informe + '\'' +
                 ", fecha de emision: " + fecha_emision +
-                ", resultados: '" + resultados + '\'' +
-                ", conclusiones: '" + conclusiones + '\'' +
-                ", observaciones: '" + observaciones + '\'' +
-                ", responsable: '" + responsable ;
+                ", resultados: " + resultados + '\'' +
+                ", conclusiones: " + conclusiones + '\'' +
+                ", observaciones: " + observaciones + '\'' +
+                ", responsable: " + responsable ;
     }
 }

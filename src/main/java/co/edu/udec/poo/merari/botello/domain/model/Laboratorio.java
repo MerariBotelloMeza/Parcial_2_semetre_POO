@@ -88,9 +88,9 @@ public class Laboratorio {
         public String toString() {
             return " Laboratorio " +
                     "id de laboratorio: " + id_laboratorio +
-                    ", nombre: '" + nombre + '\'' +
-                    ", ubicacion: '" + ubicacion + '\'' +
+                    ", nombre: " + nombre + '\'' +
+                    ", ubicacion: " + ubicacion + '\'' +
                     ", responsable: " + responsable + '\'' +
-                    ", estado: '" + estado;
+                    ", estado: " + estado;
         }
 }

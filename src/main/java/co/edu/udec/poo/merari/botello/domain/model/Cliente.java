@@ -113,7 +113,7 @@ public class Cliente {
                     ", apellido: " + apellido + '\'' +
                     ", telefono: " + telefono + '\'' +
                     ", correo: " + correo + '\'' +
-                    ", direccion: '" + direccion + '\'' +
+                    ", direccion: " + direccion + '\'' +
                     ", fecha_registro: " + fecha_registro ;
         }
 

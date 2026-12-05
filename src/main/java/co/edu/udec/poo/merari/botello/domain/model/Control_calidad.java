@@ -161,8 +161,8 @@ public class Control_calidad {
             return "Control de calidad " +
                     "id de control: " + id_control +
                     ", fecha de control: " + fecha_control +
-                    ", resultado: '" + resultado + '\'' +
-                    ", observaciones: '" + observaciones + '\'' +
-                    ", estado: '" + estado;
+                    ", resultado: " + resultado + '\'' +
+                    ", observaciones: " + observaciones + '\'' +
+                    ", estado: " + estado;
         }
 }

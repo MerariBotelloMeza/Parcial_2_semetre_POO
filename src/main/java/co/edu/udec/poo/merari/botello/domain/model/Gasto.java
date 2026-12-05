@@ -95,11 +95,11 @@ public class Gasto {
         public String toString() {
             return "Gasto " +
                     "id de gasto: " + id_gasto +
-                    ", concepto: '" + concepto + '\'' +
-                    ", descripcion: '" + descripcion + '\'' +
+                    ", concepto: " + concepto + '\'' +
+                    ", descripcion: " + descripcion + '\'' +
                     ", monto: " + monto +
                     ", fecha: " + fecha +
-                    ", metodo de pago: '" + metodo_pago ;
+                    ", metodo de pago: " + metodo_pago ;
         }
 
 }
