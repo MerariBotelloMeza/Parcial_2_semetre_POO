@@ -1,14 +1,8 @@
 package co.edu.udec.poo.merari.botello.ui;
 
-import co.edu.udec.poo.merari.botello.domain.model.Cliente;
-import co.edu.udec.poo.merari.botello.domain.model.Inventario;
-import co.edu.udec.poo.merari.botello.domain.model.Pedido;
-import co.edu.udec.poo.merari.botello.domain.model.Detalle_pedido;
+import co.edu.udec.poo.merari.botello.domain.model.*;
 import co.edu.udec.poo.merari.botello.DatosAplicacion;
-import co.edu.udec.poo.merari.botello.domain.model.Empleado;
-import co.edu.udec.poo.merari.botello.domain.model.Productos;
-import co.edu.udec.poo.merari.botello.domain.model.Proveedor;
-import co.edu.udec.poo.merari.botello.domain.model.Devolucion;
+
 import java.util.Map;
 import java.util.HashMap;
 import java.util.ArrayList;
@@ -58,6 +52,30 @@ public class GestionReportes {
             System.out.println("23. Clientes que utilizaron cupones de descuento");
             System.out.println("24. Ingresos mensuales por ventas del año anterior");
             System.out.println("25. Productos con inventario bajo");
+            System.out.println("26. Porcentaje de ventas respecto al inventario");
+            System.out.println("27. Ventas por canal de distribución");
+            System.out.println("28. Clientes con pedidos pendientes de pago");
+            System.out.println("29. Pedidos cancelados por falta de inventario");
+            System.out.println("30. Total de descuentos aplicados en transacciones");
+            System.out.println("31. Productos próximos a vencer");
+            System.out.println("32. Productos comprados por clientes frecuentes");
+            System.out.println("33. Ingresos generados por día de la semana");
+            System.out.println("34. Productos más rentables por margen de ganancia");
+            System.out.println("35. Pedidos procesados por empleados de logística");
+            System.out.println("36. Ventas por método de pago");
+            System.out.println("37. Productos más buscados en el sitio web");
+            System.out.println("38. Productos dañados durante el transporte");
+            System.out.println("39. Ingresos por ventas según la marca");
+            System.out.println("40. Pedidos devueltos por clientes insatisfechos");
+            System.out.println("41. Ingresos por rangos de precio");
+            System.out.println("42. Productos con mayor rotación de inventario");
+            System.out.println("43. Porcentaje de clientes recurrentes y nuevos");
+            System.out.println("44. Gastos en promociones y publicidad");
+            System.out.println("45. Unidades disponibles por almacén");
+            System.out.println("46. Productos adquiridos por clientes habituales");
+            System.out.println("47. Pedidos entregados tarde");
+            System.out.println("48. Ingresos por ventas durante promociones");
+            System.out.println("49. Clientes con mayor número de devoluciones");
             System.out.println("0. Volver al menú principal");
             System.out.print("Seleccione una opción: ");
 
@@ -162,6 +180,102 @@ public class GestionReportes {
 
                 case 25:
                     productosInventarioBajo();
+                    break;
+
+                case 26:
+                    porcentajeVentasInventario();
+                    break;
+
+                case 27:
+                    ventasPorCanal();
+                    break;
+
+                case 28:
+                    clientesPedidosPendientesPago();
+                    break;
+
+                case 29:
+                    pedidosCanceladosPorFaltaInventario();
+                    break;
+
+                case 30:
+                    totalDescuentosAplicados();
+                    break;
+
+                case 31:
+                    productosProximosVencer();
+                    break;
+
+                case 32:
+                    productosCompradosClientesFrecuentes();
+                    break;
+
+                case 33:
+                    ingresosPorDiaSemana();
+                    break;
+
+                case 34:
+                    productosMasRentables();
+                    break;
+
+                case 35:
+                    pedidosProcesadosPorEmpleado();
+                    break;
+
+                case 36:
+                    ventasPorMetodoPago();
+                    break;
+
+                case 37:
+                    productosMasBuscados();
+                    break;
+
+                case 38:
+                    productosDanadosDuranteTransporte();
+                    break;
+
+                case 39:
+                    ingresosPorMarca();
+                    break;
+
+                case 40:
+                    pedidosDevueltosPorInsatisfaccion();
+                    break;
+
+                case 41:
+                    ingresosPorRangoPrecio();
+                    break;
+
+                case 42:
+                    productosMayorRotacion();
+                    break;
+
+                case 43:
+                    porcentajeClientesRecurrentes();
+                    break;
+
+                case 44:
+                    gastosPromocionesPublicidad();
+                    break;
+
+                case 45:
+                    unidadesDisponiblesPorAlmacen();
+                    break;
+
+                case 46:
+                    productosCompradosPorClientesHabituales();
+                    break;
+
+                case 47:
+                    pedidosEntregadosTarde();
+                    break;
+
+                case 48:
+                    ingresosVentasPromociones();
+                    break;
+
+                case 49:
+                    clientesConMasDevoluciones();
                     break;
 
                 case 0:
@@ -1205,6 +1319,1060 @@ public class GestionReportes {
         } else {
             System.out.println("\nRegistros de inventario encontrados: "
                     + productosEncontrados);
+        }
+    }
+
+    private void porcentajeVentasInventario() {
+
+        int totalInventario = 0;
+        int totalVendido = 0;
+
+        // Calcular las unidades disponibles en inventario
+        for (Inventario inventario : datos.inventarios) {
+
+            totalInventario += inventario.getCantidad_stock();
+        }
+
+        // Calcular las unidades vendidas
+        for (Pedido pedido : datos.pedidos) {
+
+            String estado = pedido.getEstado();
+
+            if (estado != null
+                    && estado.toLowerCase().contains("cancel")) {
+                continue;
+            }
+
+            for (Detalle_pedido detalle : pedido.getDetalles_pedido()) {
+
+                totalVendido += detalle.getCantidad();
+            }
+        }
+
+        System.out.println("\n----PORCENTAJE DE VENTAS RESPECTO AL INVENTARIO -----");
+
+        System.out.println("Unidades disponibles: " + totalInventario);
+        System.out.println("Unidades vendidas: " + totalVendido);
+
+        if (totalInventario == 0) {
+
+            System.out.println("No hay unidades registradas en inventario.");
+
+        } else {
+
+            double porcentaje = (double) totalVendido
+                    / totalInventario * 100;
+
+            System.out.printf("Porcentaje calculado: %.2f%%%n", porcentaje);
+        }
+    }
+    // CONSULTA 27: Ventas por canal de distribución
+    private void ventasPorCanal() {
+
+        Map<String, Double> ingresosPorCanal = new HashMap<>();
+
+        for (Pedido pedido : datos.pedidos) {
+
+            String estado = pedido.getEstado();
+
+            if (estado != null
+                    && estado.toLowerCase().contains("cancel")) {
+                continue;
+            }
+
+            String canal = pedido.getCanal_venta();
+
+            if (canal != null && !canal.trim().isEmpty()) {
+
+                ingresosPorCanal.put(
+                        canal,
+                        ingresosPorCanal.getOrDefault(canal, 0.0)
+                                + pedido.getTotal()
+                );
+            }
+        }
+
+        System.out.println("\n===== VENTAS POR CANAL DE DISTRIBUCIÓN =====");
+
+        if (ingresosPorCanal.isEmpty()) {
+            System.out.println("No hay ventas registradas por canal.");
+            return;
+        }
+
+        for (Map.Entry<String, Double> entrada : ingresosPorCanal.entrySet()) {
+
+            System.out.println("\nCanal de venta: " + entrada.getKey());
+
+            System.out.printf("Ingresos generados: $%.2f%n",
+                    entrada.getValue());
+        }
+    }
+
+    private void clientesPedidosPendientesPago() {
+
+        int pedidosPendientes = 0;
+
+        System.out.println("\n------ PEDIDOS PENDIENTES DE PAGO -----");
+
+        for (Pedido pedido : datos.pedidos) {
+
+            Cliente cliente = pedido.getCliente();
+
+            if (cliente == null) {
+                continue;
+            }
+
+            for (Pago pago : pedido.getPagos()) {
+
+                String estadoPago = pago.getEstado_pago();
+
+                if (estadoPago != null
+                        && estadoPago.toLowerCase().contains("pendiente")) {
+
+                    System.out.println("\nCliente: "
+                            + cliente.getNombre() + " "
+                            + cliente.getApellido());
+
+                    System.out.println("Fecha del pedido: "
+                            + pedido.getFecha_pedido());
+
+                    System.out.println("Estado del pago: " + estadoPago);
+
+                    pedidosPendientes++;
+                    break;
+                }
+            }
+        }
+
+        if (pedidosPendientes == 0) {
+            System.out.println("No se encontraron pedidos pendientes de pago.");
+        } else {
+            System.out.println("\nTotal de pedidos pendientes: "
+                    + pedidosPendientes);
+        }
+    }
+
+    private void pedidosCanceladosPorFaltaInventario() {
+
+        int pedidosEncontrados = 0;
+
+        System.out.println("\n----- PEDIDOS CANCELADOS POR FALTA DE INVENTARIO -----");
+
+        for (Pedido pedido : datos.pedidos) {
+
+            String estado = pedido.getEstado();
+            String motivo = pedido.getMotivo_cancelacion();
+
+            if (estado != null
+                    && estado.toLowerCase().contains("cancel")
+                    && motivo != null
+                    && motivo.toLowerCase().contains("inventario")) {
+
+                System.out.println("\nFecha del pedido: "
+                        + pedido.getFecha_pedido());
+
+                System.out.println("Motivo de cancelación: " + motivo);
+
+                System.out.printf("Total del pedido: $%.2f%n",
+                        pedido.getTotal());
+
+                pedidosEncontrados++;
+            }
+        }
+
+        if (pedidosEncontrados == 0) {
+            System.out.println("No se encontraron pedidos cancelados por falta de inventario.");
+        } else {
+            System.out.println("\nTotal de pedidos encontrados: "
+                    + pedidosEncontrados);
+        }
+    }
+
+    private void totalDescuentosAplicados() {
+
+        double totalDescuentos = 0;
+        int pedidosContabilizados = 0;
+
+        for (Pedido pedido : datos.pedidos) {
+
+            String estado = pedido.getEstado();
+
+            if (estado != null
+                    && estado.toLowerCase().contains("cancel")) {
+                continue;
+            }
+
+            totalDescuentos += pedido.getDescuento_total();
+            pedidosContabilizados++;
+        }
+
+        System.out.println("\n-------TOTAL DE DESCUENTOS APLICADOS ------");
+
+        System.out.println("Pedidos contabilizados: "
+                + pedidosContabilizados);
+
+        System.out.printf("Total de descuentos: $%.2f%n",
+                totalDescuentos);
+    }
+
+    private void productosProximosVencer() {
+
+        LocalDate hoy = LocalDate.now();
+        LocalDate limite = hoy.plusDays(30);
+
+        int lotesEncontrados = 0;
+
+        System.out.println("\n----- PRODUCTOS PRÓXIMOS A VENCER -----");
+
+        for (Lote lote : datos.lotes) {
+
+            LocalDate fechaVencimiento = lote.getFecha_vencimiento();
+
+            if (fechaVencimiento != null
+                    && !fechaVencimiento.isBefore(hoy)
+                    && !fechaVencimiento.isAfter(limite)) {
+
+                Productos producto = lote.getProducto();
+
+                System.out.println("\nProducto: "
+                        + (producto != null
+                        ? producto.getNombre()
+                        : "Sin producto asociado"));
+
+                System.out.println("Fecha de vencimiento: "
+                        + fechaVencimiento);
+
+                System.out.println("Cantidad del lote: "
+                        + lote.getCantidad());
+
+                lotesEncontrados++;
+            }
+        }
+
+        if (lotesEncontrados == 0) {
+            System.out.println("No hay lotes próximos a vencer.");
+        } else {
+            System.out.println("\nTotal de lotes próximos a vencer: "
+                    + lotesEncontrados);
+        }
+    }
+
+    private void productosCompradosClientesFrecuentes() {
+
+        int clientesEncontrados = 0;
+
+        System.out.println("\n----- COMPRAS DE CLIENTES FRECUENTES -----");
+
+        for (Cliente cliente : datos.clientes) {
+
+            int cantidadPedidos = 0;
+            int unidadesCompradas = 0;
+
+            for (Pedido pedido : cliente.getPedidos()) {
+
+                String estado = pedido.getEstado();
+
+                if (estado != null
+                        && estado.toLowerCase().contains("cancel")) {
+                    continue;
+                }
+
+                cantidadPedidos++;
+
+                for (Detalle_pedido detalle : pedido.getDetalles_pedido()) {
+
+                    unidadesCompradas += detalle.getCantidad();
+                }
+            }
+
+            // Se considera frecuente al cliente con tres o más pedidos
+            if (cantidadPedidos >= 3) {
+
+                System.out.println("\nCliente: "
+                        + cliente.getNombre() + " "
+                        + cliente.getApellido());
+
+                System.out.println("Pedidos realizados: "
+                        + cantidadPedidos);
+
+                System.out.println("Unidades compradas: "
+                        + unidadesCompradas);
+
+                clientesEncontrados++;
+            }
+        }
+
+        if (clientesEncontrados == 0) {
+            System.out.println("No se encontraron clientes frecuentes.");
+        } else {
+            System.out.println("\nTotal de clientes frecuentes: "
+                    + clientesEncontrados);
+        }
+    }
+
+    private void ingresosPorDiaSemana() {
+
+        double[] ingresosPorDia = new double[7];
+
+        String[] diasSemana = {
+                "Lunes", "Martes", "Miércoles",
+                "Jueves", "Viernes", "Sábado", "Domingo"
+        };
+
+        for (Pedido pedido : datos.pedidos) {
+
+            LocalDate fecha = pedido.getFecha_pedido();
+            String estado = pedido.getEstado();
+
+            if (fecha == null) {
+                continue;
+            }
+
+            if (estado != null
+                    && estado.toLowerCase().contains("cancel")) {
+                continue;
+            }
+
+            int dia = fecha.getDayOfWeek().getValue() - 1;
+
+            ingresosPorDia[dia] += pedido.getTotal();
+        }
+
+        System.out.println("\n-------- INGRESOS POR DÍA DE LA SEMANA -----");
+
+        double totalGeneral = 0;
+
+        for (int i = 0; i < 7; i++) {
+
+            System.out.printf("%s: $%.2f%n",
+                    diasSemana[i], ingresosPorDia[i]);
+
+            totalGeneral += ingresosPorDia[i];
+        }
+
+        System.out.println("--------------------------------");
+
+        System.out.printf("Total general: $%.2f%n", totalGeneral);
+    }
+
+
+    private void productosMasRentables() {
+
+        List<Productos> productosOrdenados =
+                new ArrayList<>(datos.productos);
+
+        productosOrdenados.sort((p1, p2) -> {
+
+            double margen1 = p1.getPrecio_venta() > 0
+                    ? (p1.getPrecio_venta() - p1.getCosto_compra())
+                      / p1.getPrecio_venta() * 100
+                    : -1;
+
+            double margen2 = p2.getPrecio_venta() > 0
+                    ? (p2.getPrecio_venta() - p2.getCosto_compra())
+                      / p2.getPrecio_venta() * 100
+                    : -1;
+
+            return Double.compare(margen2, margen1);
+        });
+
+        System.out.println("\n----- PRODUCTOS MÁS RENTABLES ------");
+
+        int productosEncontrados = 0;
+
+        for (Productos producto : productosOrdenados) {
+
+            double precioVenta = producto.getPrecio_venta();
+            double costoCompra = producto.getCosto_compra();
+
+            if (precioVenta <= 0) {
+                continue;
+            }
+
+            double ganancia = precioVenta - costoCompra;
+
+            double margen = (ganancia / precioVenta) * 100;
+
+            System.out.println("\nProducto: " + producto.getNombre());
+
+            System.out.printf("Precio de venta: $%.2f%n", precioVenta);
+
+            System.out.printf("Costo de compra: $%.2f%n", costoCompra);
+
+            System.out.printf("Ganancia por unidad: $%.2f%n", ganancia);
+
+            System.out.printf("Margen de ganancia: %.2f%%%n", margen);
+
+            productosEncontrados++;
+        }
+
+        if (productosEncontrados == 0) {
+            System.out.println("No hay productos con precios de venta válidos.");
+        }
+    }
+
+    private void pedidosProcesadosPorEmpleado() {
+
+        Map<Empleado, Integer> pedidosPorEmpleado = new HashMap<>();
+
+        for (Pedido pedido : datos.pedidos) {
+
+            Empleado empleado = pedido.getEmpleado_procesa();
+
+            if (empleado != null) {
+
+                pedidosPorEmpleado.put(
+                        empleado,
+                        pedidosPorEmpleado.getOrDefault(empleado, 0) + 1
+                );
+            }
+        }
+
+        System.out.println("\n------ PEDIDOS PROCESADOS POR EMPLEADO -----");
+
+        if (pedidosPorEmpleado.isEmpty()) {
+            System.out.println("No hay pedidos asociados a empleados procesadores.");
+            return;
+        }
+
+        for (Map.Entry<Empleado, Integer> entrada
+                : pedidosPorEmpleado.entrySet()) {
+
+            Empleado empleado = entrada.getKey();
+
+            System.out.println("\nEmpleado: " + empleado.getNombre());
+
+            System.out.println("Pedidos procesados: "
+                    + entrada.getValue());
+        }
+    }
+
+    private void ventasPorMetodoPago() {
+
+        Map<String, Double> ventasPorMetodo = new HashMap<>();
+
+        for (Pedido pedido : datos.pedidos) {
+
+            if (pedido.getPagos() != null) {
+
+                for (Pago pago : pedido.getPagos()) {
+
+                    String metodo = pago.getMetodo_pago();
+
+                    if (metodo != null && !metodo.isBlank()) {
+
+                        ventasPorMetodo.put(
+                                metodo,
+                                ventasPorMetodo.getOrDefault(metodo, 0.0)
+                                        + pago.getMonto()
+                        );
+                    }
+                }
+            }
+        }
+
+        System.out.println("\n--- VENTAS POR MÉTODO DE PAGO ---");
+
+        if (ventasPorMetodo.isEmpty()) {
+            System.out.println("No hay pagos registrados.");
+            return;
+        }
+
+        for (Map.Entry<String, Double> entrada : ventasPorMetodo.entrySet()) {
+
+            System.out.println(
+                    "Método: " + entrada.getKey()
+                            + " | Total: $" + entrada.getValue()
+            );
+        }
+    }
+
+    private void productosMasBuscados() {
+
+        Map<Productos, Integer> busquedasPorProducto = new HashMap<>();
+
+        for (Busqueda_producto busqueda : datos.busquedasProducto) {
+
+            Productos producto = busqueda.getProducto();
+
+            if (producto != null) {
+
+                busquedasPorProducto.put(
+                        producto,
+                        busquedasPorProducto.getOrDefault(producto, 0) + 1
+                );
+            }
+        }
+
+        System.out.println("\n--- PRODUCTOS MÁS BUSCADOS ---");
+
+        if (busquedasPorProducto.isEmpty()) {
+            System.out.println("No hay búsquedas registradas.");
+            return;
+        }
+
+        List<Map.Entry<Productos, Integer>> lista =
+                new ArrayList<>(busquedasPorProducto.entrySet());
+
+        lista.sort(
+                Map.Entry.<Productos, Integer>comparingByValue().reversed()
+        );
+
+        for (Map.Entry<Productos, Integer> entrada : lista) {
+
+            System.out.println(
+                    "Producto: " + entrada.getKey().getNombre()
+                            + " | Número de búsquedas: " + entrada.getValue()
+            );
+        }
+    }
+
+    private void productosDanadosDuranteTransporte() {
+
+        int cantidadDevoluciones = 0;
+        int unidadesDanadas = 0;
+
+        System.out.println("\n--- PRODUCTOS DAÑADOS DURANTE EL TRANSPORTE ---");
+
+        for (Pedido pedido : datos.pedidos) {
+
+            if (pedido.getDevoluciones() != null) {
+
+                for (Devolucion devolucion : pedido.getDevoluciones()) {
+
+                    String motivo = devolucion.getMotivo();
+
+                    if (motivo != null &&
+                            (motivo.toLowerCase().contains("transporte")
+                                    || motivo.toLowerCase().contains("dañado")
+                                    || motivo.toLowerCase().contains("daño"))) {
+
+                        cantidadDevoluciones++;
+                        unidadesDanadas += devolucion.getCantidad();
+
+                        System.out.println(
+                                "Pedido: " + pedido.getId_pedido()
+                                        + " | Motivo: " + motivo
+                                        + " | Unidades: " + devolucion.getCantidad()
+                        );
+                    }
+                }
+            }
+        }
+
+        System.out.println("\nTotal de devoluciones identificadas: " + cantidadDevoluciones);
+        System.out.println("Total de unidades reportadas: " + unidadesDanadas);
+    }
+
+    private void ingresosPorMarca() {
+
+        Map<String, Double> ingresosPorMarca = new HashMap<>();
+
+        for (Pedido pedido : datos.pedidos) {
+
+            String estado = pedido.getEstado();
+
+            if (estado != null && estado.toLowerCase().contains("cancel")) {
+                continue;
+            }
+
+            if (pedido.getDetalles_pedido() != null) {
+
+                for (Detalle_pedido detalle : pedido.getDetalles_pedido()) {
+
+                    Productos producto = detalle.getProducto();
+
+                    if (producto != null && producto.getMarca() != null) {
+
+                        String marca = producto.getMarca();
+
+                        ingresosPorMarca.put(
+                                marca,
+                                ingresosPorMarca.getOrDefault(marca, 0.0)
+                                        + detalle.getSubtotal()
+                        );
+                    }
+                }
+            }
+        }
+
+        System.out.println("\n--- INGRESOS POR MARCA ---");
+
+        if (ingresosPorMarca.isEmpty()) {
+            System.out.println("No hay ventas registradas por marca.");
+            return;
+        }
+
+        for (Map.Entry<String, Double> entrada : ingresosPorMarca.entrySet()) {
+
+            System.out.println(
+                    "Marca: " + entrada.getKey()
+                            + " | Ingresos: $" + entrada.getValue()
+            );
+        }
+    }
+
+    private void pedidosDevueltosPorInsatisfaccion() {
+
+        int totalPedidos = 0;
+
+        System.out.println("\n--- PEDIDOS DEVUELTOS POR INSATISFACCIÓN ---");
+
+        for (Pedido pedido : datos.pedidos) {
+
+            boolean tieneDevolucion = false;
+
+            if (pedido.getDevoluciones() != null) {
+
+                for (Devolucion devolucion : pedido.getDevoluciones()) {
+
+                    String motivo = devolucion.getMotivo();
+
+                    if (motivo != null &&
+                            motivo.toLowerCase().contains("insatisf")) {
+
+                        tieneDevolucion = true;
+                        break;
+                    }
+                }
+            }
+
+            if (tieneDevolucion) {
+
+                totalPedidos++;
+
+                System.out.println(
+                        "Pedido: " + pedido.getId_pedido()
+                                + " | Fecha: " + pedido.getFecha_pedido()
+                );
+            }
+        }
+
+        System.out.println("\nTotal de pedidos devueltos por insatisfacción: " + totalPedidos);
+    }
+
+    private void ingresosPorRangoPrecio() {
+
+        double[] ingresos = new double[4];
+
+        for (Pedido pedido : datos.pedidos) {
+
+            String estado = pedido.getEstado();
+
+            if (estado != null && estado.toLowerCase().contains("cancel")) {
+                continue;
+            }
+
+            if (pedido.getDetalles_pedido() != null) {
+
+                for (Detalle_pedido detalle : pedido.getDetalles_pedido()) {
+
+                    Productos producto = detalle.getProducto();
+
+                    if (producto != null) {
+
+                        double precio = producto.getPrecio_venta();
+                        double subtotal = detalle.getSubtotal();
+
+                        if (precio < 50000) {
+                            ingresos[0] += subtotal;
+                        } else if (precio <= 100000) {
+                            ingresos[1] += subtotal;
+                        } else if (precio <= 200000) {
+                            ingresos[2] += subtotal;
+                        } else {
+                            ingresos[3] += subtotal;
+                        }
+                    }
+                }
+            }
+        }
+
+        System.out.println("\n--- INGRESOS POR RANGO DE PRECIO ---");
+
+        System.out.println("Menos de $50.000: $" + ingresos[0]);
+        System.out.println("De $50.000 a $100.000: $" + ingresos[1]);
+        System.out.println("De $100.001 a $200.000: $" + ingresos[2]);
+        System.out.println("Más de $200.000: $" + ingresos[3]);
+    }
+
+    private void productosMayorRotacion() {
+
+        Map<Productos, Integer> unidadesVendidas = new HashMap<>();
+        Map<Productos, Integer> stockActual = new HashMap<>();
+
+        for (Pedido pedido : datos.pedidos) {
+
+            String estado = pedido.getEstado();
+
+            if (estado != null && estado.toLowerCase().contains("cancel")) {
+                continue;
+            }
+
+            if (pedido.getDetalles_pedido() != null) {
+
+                for (Detalle_pedido detalle : pedido.getDetalles_pedido()) {
+
+                    Productos producto = detalle.getProducto();
+
+                    if (producto != null) {
+                        unidadesVendidas.put(
+                                producto,
+                                unidadesVendidas.getOrDefault(producto, 0)
+                                        + detalle.getCantidad()
+                        );
+                    }
+                }
+            }
+        }
+
+        for (Inventario inventario : datos.inventarios) {
+
+            Productos producto = inventario.getProducto();
+
+            if (producto != null) {
+                stockActual.put(
+                        producto,
+                        stockActual.getOrDefault(producto, 0)
+                                + inventario.getCantidad_stock()
+                );
+            }
+        }
+
+        System.out.println("\n--- PRODUCTOS CON MAYOR ROTACIÓN ---");
+
+        List<Productos> productosOrdenados =
+                new ArrayList<>(unidadesVendidas.keySet());
+
+        productosOrdenados.sort((p1, p2) -> {
+
+            double rotacion1 = unidadesVendidas.get(p1) /
+                    (double) Math.max(stockActual.getOrDefault(p1, 0), 1);
+
+            double rotacion2 = unidadesVendidas.get(p2) /
+                    (double) Math.max(stockActual.getOrDefault(p2, 0), 1);
+
+            return Double.compare(rotacion2, rotacion1);
+        });
+
+        for (Productos producto : productosOrdenados) {
+
+            int vendidos = unidadesVendidas.get(producto);
+            int stock = stockActual.getOrDefault(producto, 0);
+
+            double rotacion = vendidos / (double) Math.max(stock, 1);
+
+            System.out.println(
+                    "Producto: " + producto.getNombre()
+                            + " | Unidades vendidas: " + vendidos
+                            + " | Stock actual: " + stock
+                            + " | Relación ventas/stock: "
+                            + String.format("%.2f", rotacion)
+            );
+        }
+    }
+
+    private void porcentajeClientesRecurrentes() {
+
+        int clientesRecurrentes = 0;
+        int clientesNuevos = 0;
+
+        for (Cliente cliente : datos.clientes) {
+
+            int cantidadPedidos = 0;
+
+            if (cliente.getPedidos() != null) {
+
+                for (Pedido pedido : cliente.getPedidos()) {
+
+                    String estado = pedido.getEstado();
+
+                    if (estado == null ||
+                            !estado.toLowerCase().contains("cancel")) {
+
+                        cantidadPedidos++;
+                    }
+                }
+            }
+
+            if (cantidadPedidos >= 2) {
+                clientesRecurrentes++;
+
+            } else if (cantidadPedidos == 1) {
+                clientesNuevos++;
+            }
+        }
+
+        int totalClientes = clientesRecurrentes + clientesNuevos;
+
+        System.out.println("\n--- CLIENTES RECURRENTES Y NUEVOS ---");
+
+        if (totalClientes == 0) {
+            System.out.println("No hay clientes con pedidos registrados.");
+            return;
+        }
+
+        double porcentajeRecurrentes =
+                (clientesRecurrentes * 100.0) / totalClientes;
+
+        double porcentajeNuevos =
+                (clientesNuevos * 100.0) / totalClientes;
+
+        System.out.println("Clientes recurrentes: " + clientesRecurrentes);
+        System.out.println("Porcentaje recurrentes: "
+                + String.format("%.2f%%", porcentajeRecurrentes));
+
+        System.out.println("Clientes nuevos: " + clientesNuevos);
+        System.out.println("Porcentaje nuevos: "
+                + String.format("%.2f%%", porcentajeNuevos));
+
+        System.out.println("Total de clientes clasificados: " + totalClientes);
+    }
+
+    private void gastosPromocionesPublicidad() {
+
+        double totalPromociones = 0;
+        double totalPublicidad = 0;
+
+        System.out.println("\n--- GASTOS EN PROMOCIONES Y PUBLICIDAD ---");
+
+        for (Gasto gasto : datos.gastos) {
+
+            String concepto = gasto.getConcepto();
+
+            if (concepto != null) {
+
+                concepto = concepto.toLowerCase();
+
+                if (concepto.contains("promocion")) {
+                    totalPromociones += gasto.getMonto();
+
+                } else if (concepto.contains("publicidad")) {
+                    totalPublicidad += gasto.getMonto();
+                }
+            }
+        }
+
+        System.out.println("Gastos en promociones: $" + totalPromociones);
+        System.out.println("Gastos en publicidad: $" + totalPublicidad);
+
+        System.out.println("Total general: $"
+                + (totalPromociones + totalPublicidad));
+    }
+    private void unidadesDisponiblesPorAlmacen() {
+
+        Map<Almacen, Integer> unidadesPorAlmacen = new HashMap<>();
+
+        for (Inventario inventario : datos.inventarios) {
+
+            Almacen almacen = inventario.getAlmacen();
+
+            if (almacen != null) {
+
+                unidadesPorAlmacen.put(
+                        almacen,
+                        unidadesPorAlmacen.getOrDefault(almacen, 0)
+                                + inventario.getCantidad_stock()
+                );
+            }
+        }
+
+        System.out.println("\n--- UNIDADES DISPONIBLES POR ALMACÉN ---");
+
+        if (unidadesPorAlmacen.isEmpty()) {
+            System.out.println("No hay inventarios asociados a almacenes.");
+            return;
+        }
+
+        for (Map.Entry<Almacen, Integer> entrada : unidadesPorAlmacen.entrySet()) {
+
+            System.out.println(
+                    "Almacén: " + entrada.getKey().getNombre()
+                            + " | Unidades disponibles: " + entrada.getValue()
+            );
+        }
+    }
+
+    private void productosCompradosPorClientesHabituales() {
+
+        Map<Productos, Integer> productosComprados = new HashMap<>();
+
+        for (Cliente cliente : datos.clientes) {
+
+            int cantidadPedidos = 0;
+
+            if (cliente.getPedidos() != null) {
+
+                for (Pedido pedido : cliente.getPedidos()) {
+
+                    String estado = pedido.getEstado();
+
+                    if (estado == null ||
+                            !estado.toLowerCase().contains("cancel")) {
+                        cantidadPedidos++;
+                    }
+                }
+            }
+
+            if (cantidadPedidos >= 3) {
+
+                for (Pedido pedido : cliente.getPedidos()) {
+
+                    String estado = pedido.getEstado();
+
+                    if (estado != null && estado.toLowerCase().contains("cancel")) {
+                        continue;
+                    }
+
+                    if (pedido.getDetalles_pedido() != null) {
+
+                        for (Detalle_pedido detalle : pedido.getDetalles_pedido()) {
+
+                            Productos producto = detalle.getProducto();
+
+                            if (producto != null) {
+
+                                productosComprados.put(
+                                        producto,
+                                        productosComprados.getOrDefault(producto, 0)
+                                                + detalle.getCantidad()
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        System.out.println("\n--- PRODUCTOS COMPRADOS POR CLIENTES HABITUALES ---");
+
+        if (productosComprados.isEmpty()) {
+            System.out.println("No hay compras registradas de clientes habituales.");
+            return;
+        }
+
+        for (Map.Entry<Productos, Integer> entrada : productosComprados.entrySet()) {
+
+            System.out.println(
+                    "Producto: " + entrada.getKey().getNombre()
+                            + " | Unidades compradas: " + entrada.getValue()
+            );
+        }
+    }
+
+    private void pedidosEntregadosTarde() {
+
+        int totalRetrasados = 0;
+
+        System.out.println("\n--- PEDIDOS ENTREGADOS TARDE ---");
+
+        for (Pedido pedido : datos.pedidos) {
+
+            LocalDate fechaPrevista = pedido.getFecha_entrega_prevista();
+            LocalDate fechaReal = pedido.getFecha_entrega_real();
+
+            if (fechaPrevista != null && fechaReal != null
+                    && fechaReal.isAfter(fechaPrevista)) {
+
+                totalRetrasados++;
+
+                long diasRetraso = java.time.temporal.ChronoUnit.DAYS.between(
+                        fechaPrevista, fechaReal
+                );
+
+                System.out.println(
+                        "Pedido: " + pedido.getId_pedido()
+                                + " | Fecha prevista: " + fechaPrevista
+                                + " | Fecha real: " + fechaReal
+                                + " | Días de retraso: " + diasRetraso
+                );
+            }
+        }
+
+        System.out.println("\nTotal de pedidos entregados tarde: " + totalRetrasados);
+    }
+
+    private void ingresosVentasPromociones() {
+
+        Map<Promocion, Double> ingresosPorPromocion = new HashMap<>();
+
+        for (Pedido pedido : datos.pedidos) {
+
+            String estado = pedido.getEstado();
+
+            if (estado != null && estado.toLowerCase().contains("cancel")) {
+                continue;
+            }
+
+            Promocion promocion = pedido.getPromocion();
+
+            if (promocion != null) {
+
+                ingresosPorPromocion.put(
+                        promocion,
+                        ingresosPorPromocion.getOrDefault(promocion, 0.0)
+                                + pedido.getTotal()
+                );
+            }
+        }
+
+        System.out.println("\n--- INGRESOS POR VENTAS DURANTE PROMOCIONES ---");
+
+        if (ingresosPorPromocion.isEmpty()) {
+            System.out.println("No hay ventas asociadas a promociones.");
+            return;
+        }
+
+        for (Map.Entry<Promocion, Double> entrada : ingresosPorPromocion.entrySet()) {
+
+            System.out.println(
+                    "Promoción: " + entrada.getKey().getNombre()
+                            + " | Ingresos: $" + entrada.getValue()
+            );
+        }
+    }
+
+    private void clientesConMasDevoluciones() {
+
+        Map<Cliente, Integer> devolucionesPorCliente = new HashMap<>();
+
+        for (Pedido pedido : datos.pedidos) {
+
+            Cliente cliente = pedido.getCliente();
+
+            if (cliente != null && pedido.getDevoluciones() != null) {
+
+                int cantidad = pedido.getDevoluciones().size();
+
+                devolucionesPorCliente.put(
+                        cliente,
+                        devolucionesPorCliente.getOrDefault(cliente, 0) + cantidad
+                );
+            }
+        }
+
+        System.out.println("\n--- CLIENTES CON MAYOR NÚMERO DE DEVOLUCIONES ---");
+
+        if (devolucionesPorCliente.isEmpty()) {
+            System.out.println("No hay devoluciones registradas.");
+            return;
+        }
+
+        List<Map.Entry<Cliente, Integer>> lista =
+                new ArrayList<>(devolucionesPorCliente.entrySet());
+
+        lista.sort(
+                Map.Entry.<Cliente, Integer>comparingByValue().reversed()
+        );
+
+        for (Map.Entry<Cliente, Integer> entrada : lista) {
+
+            Cliente cliente = entrada.getKey();
+
+            System.out.println(
+                    "Cliente: " + cliente.getNombre() + " " + cliente.getApellido()
+                            + " | Número de devoluciones: " + entrada.getValue()
+            );
         }
     }
 }
