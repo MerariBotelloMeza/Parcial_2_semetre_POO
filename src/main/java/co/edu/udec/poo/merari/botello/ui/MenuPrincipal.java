@@ -28,6 +28,7 @@ public class MenuPrincipal {
             System.out.println("5. Gestion de movimientos de inventario");
             System.out.println("6. Gestion de lotes");
             System.out.println("7. Gestion de busquedas de productos");
+            System.out.println("8. Gestión de reportes");
             System.out.println("0. Salir");
             System.out.print("Seleccione una opcion: ");
 
@@ -64,6 +65,9 @@ public class MenuPrincipal {
                 case 7:
                     GestionBusquedaProducto gestionBusqueda = new GestionBusquedaProducto(datos);
                     gestionBusqueda.mostrarMenu();
+                    break;
+                case 8:
+                    new GestionReportes(datos).iniciar();
                     break;
                 case 0:
                     System.out.println("Saliendo del sistema..🥲..");
